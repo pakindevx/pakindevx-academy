@@ -201,3 +201,26 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 })();
+/* อัปเดตลิงก์เมนู "ทริค & ข้อควรระวัง" ให้ครบทุกหน้าอัตโนมัติ */
+(function ensureTricksNavLink() {
+    const nav = document.querySelector('header nav');
+    if (!nav) return;
+
+    if (nav.querySelector('a[href="java_tricks.html"]')) return;
+
+    const typesLink = nav.querySelector('a[href="java_types.html"]');
+    const tricksLink = document.createElement('a');
+    tricksLink.href = 'java_tricks.html';
+    tricksLink.textContent = 'ทริค & ข้อควรระวัง';
+
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    if (currentPage === 'java_tricks.html') {
+        tricksLink.classList.add('active');
+    }
+
+    if (typesLink && typesLink.nextSibling) {
+        nav.insertBefore(tricksLink, typesLink.nextSibling);
+    } else {
+        nav.appendChild(tricksLink);
+    }
+})();
