@@ -89,85 +89,127 @@ body.page-leaving main.container {
     transition: width 0.15s ease-out;
 }
 
-/* Sticky Navbar */
+/* Sticky Navbar: Left Logo + Exact Centered Nav */
 header {
     position: sticky;
     top: 0;
     z-index: 900;
-    background: rgba(11, 15, 25, 0.88);
+    background: rgba(11, 15, 25, 0.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .nav-inner {
-    max-width: 1220px;
-    margin: 0 auto;
-    padding: 14px 24px;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px 24px;
+    min-height: 52px;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    flex-direction: row;
     align-items: center;
+    justify-content: flex-start;
     gap: 12px;
 }
 
 .logo {
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+    white-space: nowrap;
     font-family: 'Fira Code', monospace;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 600;
     color: var(--text-primary);
     text-decoration: none;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
+    padding: 4px 8px;
     letter-spacing: -0.02em;
     transition: opacity 0.25s ease;
 }
 
-.logo:hover { opacity: 0.85; }
+.logo::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120px;
+    height: 26px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 72%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.logo:hover { opacity: 0.88; }
 .logo span { color: var(--accent-blue); }
 
 nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
 }
 
-nav a {
+nav a,
+nav a:visited {
     position: relative;
+    white-space: nowrap;
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.87rem;
+    font-size: 0.78rem;
     font-weight: 500;
-    padding: 6px 10px;
+    padding: 5px 9px;
     border-radius: 8px;
-    transition: color 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth);
+    border: 1px solid transparent;
+    transition: color 0.25s var(--ease-smooth), background-color 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
 }
 
-nav a::after {
-    content: "";
-    position: absolute;
-    bottom: 2px;
-    left: 50%;
-    width: 0%;
-    height: 2px;
-    background: var(--accent-blue);
-    border-radius: 2px;
-    transform: translateX(-50%);
-    transition: width 0.35s var(--ease-smooth);
+nav a::after,
+nav a.active::after {
+    display: none;
+    content: none;
 }
 
 nav a:hover {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.25);
 }
 
-nav a:hover::after { width: 55%; }
 nav a.active {
     color: var(--accent-blue);
-    background: rgba(56, 189, 248, 0.1);
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.14);
 }
-nav a.active::after { width: 65%; }
+
+@media (max-width: 1360px) {
+    .nav-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    nav {
+        position: static;
+        transform: none;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
 
 /* Hero Section */
 .hero {
@@ -555,11 +597,10 @@ footer a { color: var(--accent-blue); text-decoration: none; }
     .hero { padding: 32px 20px; }
     .hero h1 { font-size: 1.75rem; }
 }
+
 /* =========================================================
    PAKINDEVX SIDE GIMMICKS & CYBER DEV AMBIENCE
    ========================================================= */
-
-/* 1. พื้นหลังลายตาราง Dev Grid และแสงเรืองรองขอบจอ */
 body {
     background-image: 
         radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.07), transparent 32%),
@@ -570,7 +611,6 @@ body {
     background-attachment: fixed !important;
 }
 
-/* แสง Spotlight ตามเมาส์ */
 #dev-cursor-glow {
     position: fixed;
     top: 0;
@@ -585,7 +625,6 @@ body {
     transition: opacity 0.3s;
 }
 
-/* 2. กิมมิคด้านซ้าย: เส้นไกด์และแท็กโค้ดลอย */
 .dev-side-left {
     position: fixed;
     left: 18px;
@@ -628,7 +667,6 @@ body {
     50% { transform: translateY(-5px); }
 }
 
-/* 3. กิมมิคด้านขวา: HUD Status & Quick Actions */
 .dev-side-right {
     position: fixed;
     right: 18px;
@@ -712,8 +750,8 @@ body {
     width: 100%;
     text-align: center;
     background: #21262d;
-    color: #e6edf3 !important;
-    text-decoration: none !important;
+    color: #e6edf3;
+    text-decoration: none;
     border: 1px solid #30363d;
     padding: 7px 10px;
     border-radius: 8px;
@@ -722,16 +760,14 @@ body {
     cursor: pointer;
     margin-top: 8px;
     transition: 0.2s;
-    box-sizing: border-box;
 }
 
 .hud-quick-btn:hover {
     background: #238636;
     border-color: #2ea043;
-    color: #fff !important;
+    color: #fff;
 }
 
-/* ซ่อนกิมมิคด้านข้างอัตโนมัติเมื่อเปิดบนหน้าจอเล็กหรือมือถือ เพื่อไม่ให้บังเนื้อหา */
 @media (max-width: 1440px) {
     .dev-side-left, .dev-side-right {
         display: none;
