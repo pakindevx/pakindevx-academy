@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 4: HTML5 ครบทุกแท็ก &amp; โครงสร้างเว็บ | PakinDevX Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">&lt;<span>PakinDevX</span> /&gt;</a>
+            <nav>
+                <a href="index.html">หน้าแรก</a>
+                <a href="about.html">ผู้จัดทำ</a>
+                <a href="java_intro.html">1. Java พื้นฐานครบจบ</a>
+                <a href="java_oop.html">2. Java OOP &amp; GUI</a>
+                <a href="java_types.html">3. ตัวแปร &amp; โครงสร้างข้อมูล</a>
+                <a href="java_tricks.html">ทริค &amp; ข้อควรระวัง</a>
+                <a href="html_basics.html" class="active">4. HTML5 ครบทุกแท็ก</a>
+                <a href="html_media.html">5. ตาราง ฟอร์ม &amp; สื่อ</a>
+                <a href="playground.html">6. ทดลองเขียนโค้ด</a>
+                <a href="xml_lessons.html">7. ข้อมูล XML ครบจบ</a>
+                <a href="contact.html">ติดต่อ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ส่วนที่ 1: โครงสร้างพื้นฐานของ HTML5 -->
+        <div class="card">
+            <span class="pill">Chapter 04 • Complete HTML5 Mastery</span>
+            <h2>1. โครงสร้างพื้นฐานของเอกสาร HTML5 (Boilerplate)</h2>
+            <p>HTML5 (HyperText Markup Language) คือโครงสร้างหลักของหน้าเว็บไซต์ทุกหน้า เปรียบเสมือน <b>โครงกระดูก</b> ของบ้าน (ส่วน CSS คือสีสันการตกแต่ง และ JavaScript คือระบบไฟฟ้าที่ทำให้กดโต้ตอบได้)</p>
+
+            <div class="callout">
+                <strong>🧠 ภาพจำโครงสร้าง HTML5:</strong><br>
+                • <code class="inline">&lt;!DOCTYPE html&gt;</code>: บรรทัดแรกสุด บอกเบราว์เซอร์ว่าไฟล์นี้ใช้มาตรฐาน <b>HTML5</b><br>
+                • <code class="inline">&lt;head&gt;</code>: ส่วนสมองและตั้งค่าหลังบ้าน (ชื่อแท็บเว็บ, ภาษา UTF-8, ลิงก์ไฟล์ CSS) <b>ไม่โชว์บนหน้าเว็บ</b><br>
+                • <code class="inline">&lt;body&gt;</code>: ส่วนเนื้อหาทั้งหมดที่แสดงให้ผู้ใช้เห็นบนหน้าจอ (ข้อความ, รูป, ปุ่ม, ตาราง)
+            </div>
+
+            <div class="code-window">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>index.html — โครงสร้างมาตรฐาน</span><button class="copy-btn">Copy</button></div>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="th"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt; &lt;!-- รองรับภาษาไทยไม่ให้เป็นภาษาต่างดาว --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt; &lt;!-- รองรับจอมือถือ --&gt;
+    &lt;title&gt;ชื่อหน้าเว็บที่แสดงบนแท็บเบราว์เซอร์&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt; &lt;!-- เชื่อมไฟล์ CSS --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;สวัสดี HTML5!&lt;/h1&gt;
+    &lt;p&gt;เนื้อหาทั้งหมดของหน้าเว็บจะอยู่ภายในแท็ก body นี้&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                <div class="code-explain">
+                    <b>คำอธิบาย:</b> แท็กส่วนใหญ่ต้องมีแท็กเปิด <code class="inline">&lt;p&gt;</code> และแท็กปิด <code class="inline">&lt;/p&gt;</code> ยกเว้น <b>แท็กเดี่ยว (Self-closing / Void Tags)</b> ที่ไม่ต้องมีแท็กปิด เช่น <code class="inline">&lt;meta&gt;</code>, <code class="inline">&lt;link&gt;</code>, <code class="inline">&lt;br&gt;</code>, <code class="inline">&lt;hr&gt;</code>, <code class="inline">&lt;img&gt;</code>, <code class="inline">&lt;input&gt;</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 2: แท็กจัดการข้อความและลิสต์ -->
+        <div class="card">
+            <h2>2. แท็กจัดการข้อความ (Typography) และรายการ (Lists)</h2>
+            <p>การจัดลำดับความสำคัญของหัวข้อและเนื้อหาช่วยให้ทั้งคนอ่านและ Google (SEO) เข้าใจโครงสร้างเว็บได้ง่ายขึ้น:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>แท็ก HTML</th>
+                        <th>ชื่อเรียกและหน้าที่</th>
+                        <th>หลักการและข้อควรจำ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code class="inline">&lt;h1&gt;</code> ถึง <code class="inline">&lt;h6&gt;</code></td>
+                        <td>หัวข้อเรื่อง (Headings)</td>
+                        <td><code class="inline">&lt;h1&gt;</code> ใหญ่และสำคัญที่สุด (ควรมี 1 อันต่อหน้า) ลดหลั่นไปจนถึง <code class="inline">&lt;h6&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;p&gt;</code></td>
+                        <td>ย่อหน้า (Paragraph)</td>
+                        <td>ใช้แบ่งก้อนข้อความแต่ละย่อหน้า เว้นระยะบน-ล่างให้อัตโนมัติ</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;strong&gt;</code> / <code class="inline">&lt;b&gt;</code></td>
+                        <td>ตัวหนา (Bold)</td>
+                        <td><code class="inline">&lt;strong&gt;</code> เน้นความสำคัญเชิงความหมาย (ดีต่อ SEO) ส่วน <code class="inline">&lt;b&gt;</code> แค่ทำให้ตัวหนา</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;em&gt;</code> / <code class="inline">&lt;i&gt;</code></td>
+                        <td>ตัวเอียง (Italic)</td>
+                        <td><code class="inline">&lt;em&gt;</code> ใช้เน้นเสียงคำสำคัญ ส่วน <code class="inline">&lt;i&gt;</code> ใช้กับศัพท์เฉพาะหรือชื่อเรื่อง</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;mark&gt;</code> / <code class="inline">&lt;del&gt;</code></td>
+                        <td>ไฮไลต์ &amp; ขีดฆ่า</td>
+                        <td><code class="inline">&lt;mark&gt;</code> ป้ายสีเหลืองเน้นข้อความ | <code class="inline">&lt;del&gt;</code> ขีดฆ่า (เช่น ราคาเดิม)</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;sub&gt;</code> / <code class="inline">&lt;sup&gt;</code></td>
+                        <td>ตัวห้อย &amp; ตัวยก</td>
+                        <td><code class="inline">H&lt;sub&gt;2&lt;/sub&gt;O</code> (ตัวห้อย) | <code class="inline">X&lt;sup&gt;2&lt;/sup&gt;</code> (ตัวยกกำลัง)</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;br&gt;</code> / <code class="inline">&lt;hr&gt;</code></td>
+                        <td>ขึ้นบรรทัดใหม่ &amp; เส้นคั่น</td>
+                        <td><code class="inline">&lt;br&gt;</code> ขึ้นบรรทัดใหม่ในย่อหน้าเดิม | <code class="inline">&lt;hr&gt;</code> ขีดเส้นคั่นแนวนอน</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="code-window">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>lists_demo.html — รายการ 3 รูปแบบ (ul, ol, dl)</span><button class="copy-btn">Copy</button></div>
+<pre>&lt;!-- 1. Unordered List (ul): รายการแบบจุด (ไม่เรียงลำดับ) --&gt;
+&lt;ul&gt;
+    &lt;li&gt;HTML5 (โครงสร้าง)&lt;/li&gt;
+    &lt;li&gt;CSS3 (ตกแต่ง)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- 2. Ordered List (ol): รายการแบบตัวเลข (เรียงลำดับขั้นตอน) --&gt;
+&lt;ol&gt;
+    &lt;li&gt;เขียนโค้ดใน VS Code&lt;/li&gt;
+    &lt;li&gt;เปิดดูผลลัพธ์ใน Browser&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- 3. Description List (dl): รายการคำศัพท์พร้อมคำอธิบาย --&gt;
+&lt;dl&gt;
+    &lt;dt&gt;Frontend&lt;/dt&gt;
+    &lt;dd&gt;ส่วนหน้าบ้านที่ผู้ใช้มองเห็นและกดใช้งาน&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 3: ลิงก์ รูปภาพ และ Attributes -->
+        <div class="card">
+            <h2>3. ลิงก์ (<code class="inline">&lt;a&gt;</code>), รูปภาพ (<code class="inline">&lt;img&gt;</code>) และ Attributes</h2>
+            <p><b>Attribute (คุณสมบัติเสริม)</b> คือค่าที่เขียนเพิ่มในแท็กเปิดเพื่อสั่งงานเพิ่มเติม เช่น <code class="inline">href</code>, <code class="inline">src</code>, <code class="inline">alt</code>, <code class="inline">id</code>, <code class="inline">class</code></p>
+
+            <div class="code-window">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>links_images.html</span><button class="copy-btn">Copy</button></div>
+<pre>&lt;!-- 1. การสร้างลิงก์ด้วยแท็ก &lt;a&gt; --&gt;
+&lt;a href="java_oop.html"&gt;ไปหน้าบทเรียน Java OOP&lt;/a&gt;
+
+&lt;!-- เปิดลิงก์ในแท็บใหม่ด้วย target="_blank" --&gt;
+&lt;a href="https://www.nu.ac.th" target="_blank"&gt;เว็บไซต์มหาวิทยาลัยนเรศวร&lt;/a&gt;
+
+&lt;!-- ลิงก์กระโดดไปยังจุดที่มี id="footer-section" ในหน้าเดียวกัน --&gt;
+&lt;a href="#footer-section"&gt;เลื่อนลงไปด้านล่างสุด&lt;/a&gt;
+
+&lt;!-- 2. การแทรกรูปภาพด้วยแท็ก &lt;img&gt; (แท็กเดี่ยว ไม่มีแท็กปิด) --&gt;
+&lt;img src="images/banner.png" alt="แบนเนอร์เว็บ PakinDevX" width="400"&gt;</pre>
+                <div class="code-explain">
+                    <b>ทริคจำแม่น:</b> แอตทริบิวต์ <code class="inline">alt</code> ในแท็ก <code class="inline">&lt;img&gt;</code> สำคัญมาก! ใช้แสดงข้อความแทนเมื่อรูปโหลดไม่ขึ้น และช่วยให้โปรแกรมอ่านหน้าจอสำหรับผู้พิการทางสายตาอ่านรูปภาพได้
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 4: Semantic HTML5 vs Div/Span -->
+        <div class="card">
+            <h2>4. โครงสร้างเชิงความหมาย (Semantic HTML5) และ <code class="inline">&lt;div&gt;</code> / <code class="inline">&lt;span&gt;</code></h2>
+            <p>ในอดีตนักพัฒนาใช้แต่แท็ก <code class="inline">&lt;div&gt;</code> ครอบทุกอย่างจนดูไม่ออกว่าส่วนไหนคือเมนูหรือเนื้อหา <b>HTML5</b> จึงเพิ่ม <b>Semantic Tags</b> (แท็กที่ชื่อบอกความหมายในตัวเอง) เข้ามา:</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>🧱 Block vs Inline</h3>
+                    <p>• <code class="inline">&lt;div&gt;</code> (Block): กล่องอเนกประสงค์ กินความกว้างเต็มบรรทัด ขึ้นบรรทัดใหม่เสมอ<br>
+                    • <code class="inline">&lt;span&gt;</code> (Inline): กล่องขนาดเล็กสำหรับครอบข้อความบางคำในบรรทัดเดียวกันเพื่อเปลี่ยนสี/ฟอนต์</p>
+                </div>
+                <div class="card">
+                    <h3>🆔 <code class="inline">id</code> vs <code class="inline">class</code></h3>
+                    <p>• <code class="inline">id="header-top"</code>: ชื่อเฉพาะตัว <b>ห้ามซ้ำกันในหน้าเดียว</b> (เหมือนเลขบัตรประชาชน)<br>
+                    • <code class="inline">class="card"</code>: ชื่อกลุ่ม <b>ใช้ซ้ำกี่จุดก็ได้</b> เพื่อแชร์สไตล์ CSS ร่วมกัน</p>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Semantic Tag</th>
+                        <th>หน้าที่ในหน้าเว็บไซต์</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code class="inline">&lt;header&gt;</code></td>
+                        <td>ส่วนหัวของหน้าเว็บ หรือส่วนหัวของบทความ (มักใส่โลโก้และแถบเมนู)</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;nav&gt;</code></td>
+                        <td>แถบเมนูนำทาง (Navigation Bar) รวมลิงก์หลักของเว็บไซต์</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;main&gt;</code></td>
+                        <td>เนื้อหาหลักที่สำคัญที่สุดของหน้านั้น (ควรมีเพียง 1 อันต่อหน้า)</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;section&gt;</code></td>
+                        <td>แบ่งเนื้อหาออกเป็นหมวดหมู่หรือตอนย่อยๆ อย่างชัดเจน</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;article&gt;</code></td>
+                        <td>เนื้อหาที่จบในตัวเอง นำไปเผยแพร่แยกได้ เช่น บทความข่าว, โพสต์บล็อก</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;aside&gt;</code></td>
+                        <td>เนื้อหาเสริมด้านข้าง (Sidebar) เช่น โฆษณา, ลิงก์บทความที่เกี่ยวข้อง</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;footer&gt;</code></td>
+                        <td>ส่วนท้ายสุดของเว็บ (ลิขสิทธิ์ ©, ข้อมูลติดต่อ, อีเมล)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ส่วนที่ 5: ตาราง (Table) และฟอร์มรับข้อมูล (Form) -->
+        <div class="card">
+            <h2>5. การสร้างตาราง (<code class="inline">&lt;table&gt;</code>) และฟอร์มรับข้อมูล (<code class="inline">&lt;form&gt;</code>)</h2>
+            <p>สลับแท็บด้านล่างเพื่อดูโครงสร้างโค้ดตารางและการสร้างฟอร์มพร้อม <code class="inline">&lt;input&gt;</code> ชนิดต่างๆ ใน HTML5:</p>
+
+            <div class="tab-group">
+                <div class="tabs">
+                    <button class="tab-btn active">1. โครงสร้างตาราง (Table)</button>
+                    <button class="tab-btn">2. ฟอร์มรับข้อมูล (Form &amp; Input Types)</button>
+                </div>
+
+                <div class="tab-panel active">
+                    <p>ตารางประกอบด้วย <code class="inline">&lt;tr&gt;</code> (แถว), <code class="inline">&lt;th&gt;</code> (ช่องหัวตารางตัวหนา), <code class="inline">&lt;td&gt;</code> (ช่องข้อมูล) และสามารถผสานเซลล์ด้วย <code class="inline">colspan</code> (รวมคอลัมน์แนวนอน) หรือ <code class="inline">rowspan</code> (รวมแถวแนวตั้ง)</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>table_demo.html</span><button class="copy-btn">Copy</button></div>
+<pre>&lt;table border="1"&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;รหัสวิชา&lt;/th&gt;
+            &lt;th&gt;ชื่อรายวิชา&lt;/th&gt;
+            &lt;th&gt;หน่วยกิต&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;254175&lt;/td&gt;
+            &lt;td&gt;Object-Oriented Programming&lt;/td&gt;
+            &lt;td&gt;3&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;td colspan="2"&gt;รวมหน่วยกิตทั้งหมด&lt;/td&gt;
+            &lt;td&gt;3&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</pre>
+                    </div>
+                </div>
+
+                <div class="tab-panel">
+                    <p>HTML5 มี <code class="inline">type</code> ของช่องกรอกข้อมูลสำเร็จรูปมากมาย พร้อมระบบตรวจสอบความถูกต้องอัตโนมัติ (Validation) เช่น <code class="inline">required</code> (บังคับกรอก):</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>form_demo.html</span><button class="copy-btn">Copy</button></div>
+<pre>&lt;form action="/submit" method="POST"&gt;
+    &lt;!-- label เชื่อมกับ input ผ่าน for และ id --&gt;
+    &lt;label for="username"&gt;ชื่อผู้ใช้งาน:&lt;/label&gt;
+    &lt;input type="text" id="username" name="username" placeholder="กรอกชื่อ..." required&gt;
+
+    &lt;label for="email"&gt;อีเมล:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+
+    &lt;label for="pwd"&gt;รหัสผ่าน:&lt;/label&gt;
+    &lt;input type="password" id="pwd" name="pwd" minlength="6"&gt;
+
+    &lt;!-- Radio (เลือกได้ข้อเดียว เพราะ name เหมือนกัน) --&gt;
+    &lt;input type="radio" name="year" value="1"&gt; ปี 1
+    &lt;input type="radio" name="year" value="2"&gt; ปี 2
+
+    &lt;!-- Checkbox (เลือกได้หลายข้อ) --&gt;
+    &lt;input type="checkbox" name="skill" value="java"&gt; Java
+    &lt;input type="checkbox" name="skill" value="html"&gt; HTML5
+
+    &lt;!-- Dropdown เลือกตัวเลือก --&gt;
+    &lt;select name="major"&gt;
+        &lt;option value="IT"&gt;เทคโนโลยีสารสนเทศ&lt;/option&gt;
+        &lt;option value="CS"&gt;วิทยาการคอมพิวเตอร์&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;button type="submit"&gt;ส่งข้อมูล&lt;/button&gt;
+&lt;/form&gt;</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer-section">
+        <p>© 2026 <b>Pakin Mentonsai</b> — สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยนเรศวร</p>
+        <p>พัฒนาด้วย HTML5, CSS3, JavaScript &amp; XML | อีเมล: <a href="mailto:pakindevx@gmail.com">pakindevx@gmail.com</a></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

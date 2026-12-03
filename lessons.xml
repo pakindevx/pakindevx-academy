@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<curriculum>
+    <topic id="1">
+        <category>Java Basics</category>
+        <term>JDK, JRE และ JVM</term>
+        <analogy>JDK = กล่องเครื่องมือช่าง | JRE = ห้องทำงาน | JVM = ล่ามแปลภาษา</analogy>
+        <description>JDK ใช้เขียนและคอมไพล์โค้ด (javac) ส่วน JRE และ JVM ใช้รันไฟล์ .class ให้ทำงานได้ทุก OS</description>
+        <level>พื้นฐาน</level>
+    </topic>
+    <topic id="2">
+        <category>Java Basics</category>
+        <term>Control Flow (if-else, switch, loop)</term>
+        <analogy>ป้ายบอกทางแยกและการวิ่งวนรอบสนาม</analogy>
+        <description>คำสั่งควบคุมทิศทางโปรแกรม เช่น if-else ตัดสินใจตามเงื่อนไข และ for / while สำหรับทำงานซ้ำ</description>
+        <level>พื้นฐาน</level>
+    </topic>
+    <topic id="3">
+        <category>Java Basics</category>
+        <term>Array &amp; ArrayList</term>
+        <analogy>Array = กล่องใส่ไข่ที่ช่องตายตัว | ArrayList = ตู้เก็บของที่ขยายช่องเพิ่มได้</analogy>
+        <description>โครงสร้างข้อมูลสำหรับเก็บค่าหลายๆ ตัวไว้ในชื่อตัวแปรเดียว เข้าถึงผ่าน Index เริ่มต้นที่ 0</description>
+        <level>ปานกลาง</level>
+    </topic>
+    <topic id="4">
+        <category>Java Basics</category>
+        <term>Exception Handling (try-catch)</term>
+        <analogy>เบาะลมนิรภัยที่รองรับไม่ให้โปรแกรมพังกลางคัน</analogy>
+        <description>การดักจับข้อผิดพลาดขณะรันโปรแกรม เช่น การหารด้วยศูนย์ หรือการรับค่าผิดประเภท</description>
+        <level>ปานกลาง</level>
+    </topic>
+    <topic id="5">
+        <category>Java OOP</category>
+        <term>Class, Object &amp; Constructor</term>
+        <analogy>Class = พิมพ์เขียวบ้าน | Object = บ้านจริง | Constructor = ทีมช่างสร้างบ้านตอนเริ่มต้น</analogy>
+        <description>Class กำหนดโครงสร้าง Object สร้างจากคำสั่ง new และ Constructor คือเมธอดพิเศษที่ทำงานทันทีตอนสร้าง Object</description>
+        <level>พื้นฐาน</level>
+    </topic>
+    <topic id="6">
+        <category>Java OOP</category>
+        <term>Encapsulation (Access Modifiers)</term>
+        <analogy>ตู้เซฟที่ล็อกรหัสไว้ ต้องกดปุ่มที่กำหนดเท่านั้นถึงจะเปิดได้</analogy>
+        <description>ซ่อนตัวแปรด้วย private และควบคุมการอ่าน/แก้ไขผ่านเมธอด public Getter และ Setter</description>
+        <level>ปานกลาง</level>
+    </topic>
+    <topic id="7">
+        <category>Java OOP</category>
+        <term>Inheritance (extends &amp; super)</term>
+        <analogy>ลูกที่ได้รับมรดกและนามสกุลจากพ่อแม่มาใช้ต่อได้ทันที</analogy>
+        <description>คลาสลูกสืบทอดตัวแปรและเมธอดจากคลาสแม่ ลดการเขียนโค้ดซ้ำซ้อน ใช้ super เรียกของจากคลาสแม่</description>
+        <level>ปานกลาง</level>
+    </topic>
+    <topic id="8">
+        <category>Java OOP</category>
+        <term>Polymorphism (Overloading &amp; Overriding)</term>
+        <analogy>ปุ่ม "เปิด" ที่ใช้กับทีวีก็เปิดภาพ ใช้กับวิทยุก็เปิดเสียง</analogy>
+        <description>Overloading คือเมธอดชื่อเดียวแต่พารามิเตอร์ต่างกัน Overriding คือคลาสลูกเขียนทับการทำงานของคลาสแม่</description>
+        <level>ขั้นสูง</level>
+    </topic>
+    <topic id="9">
+        <category>Java OOP</category>
+        <term>Abstraction (Abstract Class &amp; Interface)</term>
+        <analogy>พวงมาลัยรถยนต์ที่คนขับหมุนได้โดยไม่ต้องรู้กลไกฟันเฟืองข้างใน</analogy>
+        <description>การกำหนดโครงร่างเมธอด (สัญญาข้อตกลง) บังคับให้คลาสลูกนำไปเขียนรายละเอียดการทำงานจริง</description>
+        <level>ขั้นสูง</level>
+    </topic>
+    <topic id="10">
+        <category>HTML5</category>
+        <term>HTML Document &amp; Semantic Tags</term>
+        <analogy>โครงสร้างบ้านที่มีป้ายบอกชัดเจนว่าห้องไหนคือห้องนั่งเล่นหรือห้องครัว</analogy>
+        <description>ประกอบด้วย &lt;!DOCTYPE html&gt;, &lt;head&gt;, &lt;body&gt; และแท็กสื่อความหมายเช่น &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, &lt;footer&gt;</description>
+        <level>พื้นฐาน</level>
+    </topic>
+    <topic id="11">
+        <category>HTML5</category>
+        <term>Forms, Tables &amp; Multimedia</term>
+        <analogy>แบบฟอร์มกรอกใบสมัคร ตารางสรุปคะแนน และจอทีวีในหน้าเว็บ</analogy>
+        <description>ใช้ &lt;table&gt; จัดข้อมูลเป็นแถวคอลัมน์ &lt;form&gt;/&lt;input&gt; รับข้อมูลผู้ใช้ และ &lt;audio&gt;/&lt;video&gt;/&lt;iframe&gt; แสดงสื่อ</description>
+        <level>พื้นฐาน</level>
+    </topic>
+    <topic id="12">
+        <category>XML &amp; Web</category>
+        <term>XML Syntax &amp; DOMParser</term>
+        <analogy>กล่องเก็บข้อมูลที่เป็นระเบียบพร้อมป้ายกำกับเปิด-ปิดครบคู่</analogy>
+        <description>XML ใช้เก็บและส่งต่อข้อมูลข้ามระบบ ต้องมี Root Element เดียวและปิดแท็กครบ ใช้ DOMParser ใน JS แปลงมาแสดงผล</description>
+        <level>ปานกลาง</level>
+    </topic>
+</curriculum>

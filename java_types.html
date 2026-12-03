@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 3: ตัวแปร &amp; โครงสร้างข้อมูลครบจบ | PakinDevX Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">&lt;<span>PakinDevX</span> /&gt;</a>
+            <nav>
+                <a href="index.html">หน้าแรก</a>
+                <a href="about.html">ผู้จัดทำ</a>
+                <a href="java_intro.html">1. Java พื้นฐานครบจบ</a>
+                <a href="java_oop.html">2. Java OOP &amp; GUI</a>
+                <a href="java_types.html" class="active">3. ตัวแปร &amp; โครงสร้างข้อมูล</a>
+                <a href="html_basics.html">4. HTML5 ครบทุกแท็ก</a>
+                <a href="html_media.html">5. ตาราง ฟอร์ม &amp; สื่อ</a>
+                <a href="playground.html">6. ทดลองเขียนโค้ด</a>
+                <a href="xml_lessons.html">7. ข้อมูล XML ครบจบ</a>
+                <a href="contact.html">ติดต่อ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ส่วนที่ 1: Primitive Types ทั้ง 8 ชนิด + Reference Types + final -->
+        <div class="card">
+            <span class="pill">Chapter 03 • Data Types, Operators, String &amp; Collections</span>
+            <h2>1. ชนิดข้อมูลทั้งหมดใน Java (8 Primitive Types &amp; Reference Types)</h2>
+            <p>ภาษา Java บังคับให้ระบุชนิดข้อมูลก่อนสร้างตัวแปรเสมอ แบ่งออกเป็น <b>Primitive Types (8 ชนิดพื้นฐาน)</b> ที่เก็บค่าข้อมูลโดยตรง และ <b>Reference Types</b> ที่เก็บที่อยู่ของ Object (เช่น <code class="inline">String</code>, <code class="inline">Scanner</code>, <code class="inline">Array</code>)</p>
+
+            <div class="callout">
+                <strong>📌 กฎการตั้งชื่อตัวแปร &amp; ค่าคงที่ (<code class="inline">final</code>):</strong><br>
+                • ชื่อตัวแปรขึ้นต้นด้วยตัวพิมพ์เล็ก (เช่น <code class="inline">num</code>, <code class="inline">totalScore</code>) ห้ามขึ้นต้นด้วยตัวเลข ห้ามเว้นวรรค และห้ามซ้ำคำสงวน<br>
+                • หากต้องการสร้าง <b>ค่าคงที่ (Constant)</b> ที่ห้ามเปลี่ยนค่าตลอดโปรแกรม ให้ใส่คำว่า <code class="inline">final</code> นำหน้า และนิยมตั้งชื่อเป็นตัวพิมพ์ใหญ่ทั้งหมด เช่น <code class="inline">final double VAT = 0.07;</code>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>หมวดหมู่</th>
+                        <th>ชนิดข้อมูล</th>
+                        <th>ขนาดหน่วยความจำ</th>
+                        <th>ตัวอย่างการประกาศ</th>
+                        <th>จุดสำคัญและข้อควรระวัง</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>เลขจำนวนเต็ม</td>
+                        <td><code class="inline">byte</code></td>
+                        <td>1 Byte (8-bit)</td>
+                        <td><code class="inline">byte b = 127;</code></td>
+                        <td>เก็บค่าได้ -128 ถึง 127 ใช้ประหยัดแรม</td>
+                    </tr>
+                    <tr>
+                        <td>เลขจำนวนเต็ม</td>
+                        <td><code class="inline">short</code></td>
+                        <td>2 Bytes (16-bit)</td>
+                        <td><code class="inline">short s = 32000;</code></td>
+                        <td>เก็บค่าได้ -32,768 ถึง 32,767</td>
+                    </tr>
+                    <tr>
+                        <td>เลขจำนวนเต็ม</td>
+                        <td><code class="inline">int</code></td>
+                        <td>4 Bytes (32-bit)</td>
+                        <td><code class="inline">int age = 20;</code></td>
+                        <td><b>มาตรฐานหลัก</b> เก็บค่าได้ประมาณ ±2,147 ล้าน</td>
+                    </tr>
+                    <tr>
+                        <td>เลขจำนวนเต็ม</td>
+                        <td><code class="inline">long</code></td>
+                        <td>8 Bytes (64-bit)</td>
+                        <td><code class="inline">long views = 5000000000L;</code></td>
+                        <td>เลขเกิน 2 พันล้าน <b>ต้องใส่ตัว <code class="inline">L</code> ต่อท้ายเสมอ</b></td>
+                    </tr>
+                    <tr>
+                        <td>เลขทศนิยม</td>
+                        <td><code class="inline">float</code></td>
+                        <td>4 Bytes (32-bit)</td>
+                        <td><code class="inline">float pi = 3.14f;</code></td>
+                        <td>ทศนิยม 6–7 ตำแหน่ง <b>ต้องใส่ตัว <code class="inline">f</code> ต่อท้ายเสมอ</b></td>
+                    </tr>
+                    <tr>
+                        <td>เลขทศนิยม</td>
+                        <td><code class="inline">double</code></td>
+                        <td>8 Bytes (64-bit)</td>
+                        <td><code class="inline">double gpa = 3.45;</code></td>
+                        <td><b>มาตรฐานหลัก</b> ทศนิยมละเอียดสูงสุด 15 ตำแหน่ง</td>
+                    </tr>
+                    <tr>
+                        <td>ตัวอักษรเดี่ยว</td>
+                        <td><code class="inline">char</code></td>
+                        <td>2 Bytes (Unicode)</td>
+                        <td><code class="inline">char grade = 'A';</code></td>
+                        <td>เก็บอักขระ 1 ตัว ใช้เครื่องหมายขีดเดียว <code class="inline">' '</code></td>
+                    </tr>
+                    <tr>
+                        <td>ค่าตรรกะ</td>
+                        <td><code class="inline">boolean</code></td>
+                        <td>1 Bit</td>
+                        <td><code class="inline">boolean isPass = true;</code></td>
+                        <td>เก็บได้แค่ 2 ค่าคือ <code class="inline">true</code> (จริง) หรือ <code class="inline">false</code> (เท็จ)</td>
+                    </tr>
+                    <tr>
+                        <td>Reference Type</td>
+                        <td><code class="inline">String</code></td>
+                        <td>Object Reference</td>
+                        <td><code class="inline">String name = "Pakin";</code></td>
+                        <td>เป็น Class เก็บข้อความ ใช้ฟันหนูคู่ <code class="inline">" "</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ส่วนที่ 2: Type Conversion (Casting) & ลำดับความสำคัญตัวดำเนินการ -->
+        <div class="card">
+            <h2>2. การแปลงชนิดข้อมูล (Type Conversion) &amp; ลำดับตัวดำเนินการ</h2>
+            <p>เมื่อนำตัวแปรต่างชนิดมาคำนวณร่วมกัน หรือต้องการเปลี่ยนชนิดข้อมูลไปมา Java แบ่งการแปลงออกเป็น 2 รูปแบบ:</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>🔄 1. Implicit Conversion (แปลงอัตโนมัติ)</h3>
+                    <p>แปลงจากชนิดข้อมูล <b>ขนาดเล็ก → ขนาดใหญ่</b> ทำได้ทันทีโดยไม่ต้องเขียนคำสั่งเพิ่ม เช่น <code class="inline">byte → short → int → long → float → double</code></p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>ImplicitDemo.java</span><button class="copy-btn">Copy</button></div>
+<pre>int num = 15;
+double d = num; // แปลงอัตโนมัติได้ 15.0</pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>✂️ 2. Explicit Casting (บังคับแปลงเอง)</h3>
+                    <p>แปลงจากชนิดข้อมูล <b>ขนาดใหญ่ → ขนาดเล็ก</b> ต้องใส่วงเล็บ <code class="inline">(type)</code> กำกับด้านหน้า (ระวังทศนิยมจะถูกตัดทิ้งทันที ไม่มีการปัดเศษ!)</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>ExplicitDemo.java</span><button class="copy-btn">Copy</button></div>
+<pre>double price = 99.95;
+int intPrice = (int) price; // ถูกตัดเศษเหลือ 99</pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>⚡ ลำดับความสำคัญของตัวดำเนินการ (Operator Precedence)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ลำดับ</th>
+                        <th>กลุ่มตัวดำเนินการ</th>
+                        <th>สัญลักษณ์</th>
+                        <th>หลักการประมวลผล</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>1 (สูงสุด)</b></td>
+                        <td>วงเล็บ (Parentheses)</td>
+                        <td><code class="inline">( ... )</code></td>
+                        <td>ทำในวงเล็บก่อนเสมอ</td>
+                    </tr>
+                    <tr>
+                        <td><b>2</b></td>
+                        <td>คูณ / หาร / หารเอาเศษ</td>
+                        <td><code class="inline">*</code> , <code class="inline">/</code> , <code class="inline">%</code></td>
+                        <td>ศักดิ์เท่ากัน ให้คำนวณไล่จาก <b>ซ้ายไปขวา</b></td>
+                    </tr>
+                    <tr>
+                        <td><b>3</b></td>
+                        <td>บวก / ลบ</td>
+                        <td><code class="inline">+</code> , <code class="inline">-</code></td>
+                        <td>ศักดิ์เท่ากัน ให้คำนวณไล่จาก <b>ซ้ายไปขวา</b></td>
+                    </tr>
+                    <tr>
+                        <td><b>4</b></td>
+                        <td>ตัวเปรียบเทียบ (Relational)</td>
+                        <td><code class="inline">&gt;</code> , <code class="inline">&lt;</code> , <code class="inline">&gt;=</code> , <code class="inline">&lt;=</code> , <code class="inline">==</code> , <code class="inline">!=</code></td>
+                        <td>ผลลัพธ์ที่ได้จะเป็น <code class="inline">true</code> หรือ <code class="inline">false</code></td>
+                    </tr>
+                    <tr>
+                        <td><b>5</b></td>
+                        <td>ตรรกศาสตร์ (Logical)</td>
+                        <td><code class="inline">!</code> (NOT) → <code class="inline">&amp;&amp;</code> (AND) → <code class="inline">||</code> (OR)</td>
+                        <td>ทำ <code class="inline">!</code> ก่อน ตามด้วย <code class="inline">&amp;&amp;</code> และ <code class="inline">||</code> ตามลำดับ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ส่วนที่ 3: เจาะลึกคลาส String & การแปลง String เป็นตัวเลข -->
+        <div class="card">
+            <h2>3. เมธอดสำคัญของคลาส String และการแปลง String (Parsing)</h2>
+            <p>ในภาษา Java ข้อความ <code class="inline">String</code> มีตำแหน่งอักขระ (Index) <b>เริ่มต้นที่ 0 เสมอ</b> และมีเมธอดสำเร็จรูปที่ใช้งานบ่อยดังนี้:</p>
+
+            <div class="code-window">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>StringMethodsDemo.java</span><button class="copy-btn">Copy</button></div>
+<pre>public class StringMethodsDemo {
+    public static void main(String[] args) {
+        String text = "Java Programming";
+
+        // 1. หาความยาวข้อความ (มีวงเล็บเสมอ!)
+        System.out.println("ความยาว: " + text.length()); // 16
+
+        // 2. ดึงตัวอักษรตามตำแหน่ง Index
+        System.out.println("ตัวแรก (Index 0): " + text.charAt(0)); // 'J'
+
+        // 3. ค้นหาตำแหน่งคำ (ถ้าไม่เจอจะคืนค่า -1)
+        System.out.println("ตำแหน่งคำว่า Pro: " + text.indexOf("Pro")); // 5
+
+        // 4. ตัดคำ substring(start, end) -> เอาตัวเริ่ม แต่ไม่เอาตัวจบ
+        System.out.println("ตัดคำ: " + text.substring(0, 4)); // "Java"
+
+        // 5. แยกคำด้วยช่องว่างออกเป็น Array
+        String[] words = text.split(" "); // ได้ {"Java", "Programming"}
+
+        // 6. การเปรียบเทียบ String (ห้ามใช้ == ให้ใช้ .equals() เสมอ!)
+        String s1 = new String("Hello");
+        String s2 = new String("Hello");
+        System.out.println("ใช้ equals(): " + s1.equals(s2)); // true
+
+        // 7. แปลง String เป็นตัวเลข (Parsing)
+        int numInt = Integer.parseInt("123");
+        double numDouble = Double.parseDouble("3.14");
+        System.out.println("ผลบวกหลังแปลง: " + (numInt + numDouble)); // 126.14
+    }
+}</pre>
+                <div class="code-explain">
+                    <b>⚠️ จุดระวังยอดฮิต:</b> หาขนาดของ <code class="inline">String</code> ใช้ <code class="inline">.length()</code> (มีวงเล็บ) แต่หาขนาดของ <code class="inline">Array</code> ใช้ <code class="inline">.length</code> (ไม่มีวงเล็บ)
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 4: โครงสร้างข้อมูล Array (1D, 2D) และ ArrayList -->
+        <div class="card">
+            <h2>4. โครงสร้างข้อมูล (1D Array, 2D Array และ ArrayList)</h2>
+            <p>เมื่อต้องการเก็บข้อมูลหลายๆ ค่าไว้ในตัวแปรเดียว คลิกเลือกแท็บด้านล่างเพื่อดูโครงสร้างแต่ละแบบ:</p>
+
+            <div class="tab-group">
+                <div class="tabs">
+                    <button class="tab-btn active">1. 1D Array (อาร์เรย์ 1 มิติ)</button>
+                    <button class="tab-btn">2. 2D Array (อาร์เรย์ 2 มิติ / ตาราง)</button>
+                    <button class="tab-btn">3. ArrayList (อาร์เรย์ยืดหยุ่น)</button>
+                </div>
+
+                <div class="tab-panel active">
+                    <p><b>1D Array:</b> เก็บข้อมูลชนิดเดียวกันเรียงต่อกัน ขนาดตายตัวตั้งแต่ตอนสร้าง Index ตัวแรกคือ <code class="inline">0</code> และตัวสุดท้ายคือ <code class="inline">length - 1</code></p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>Array1DDemo.java</span><button class="copy-btn">Copy</button></div>
+<pre>// สร้างกล่องเก็บ int 5 ช่อง (ค่าเริ่มต้นทุกช่องเป็น 0)
+int[] nums = new int[5];
+nums[0] = 10;
+nums[4] = 50;
+
+// หรือกำหนดค่าเริ่มต้นทันที
+String[] majors = {"IT", "CS", "SE"};
+System.out.println("จำนวนสาขา: " + majors.length); // 3</pre>
+                    </div>
+                </div>
+
+                <div class="tab-panel">
+                    <p><b>2D Array:</b> เก็บข้อมูลแบบตาราง มี <b>แถว (Row)</b> และ <b>คอลัมน์ (Column)</b> รูปแบบ <code class="inline">arr[แถว][คอลัมน์]</code> นิยมใช้ <code class="inline">for</code> ซ้อน <code class="inline">for</code> (Nested Loop) ในการวนอ่านค่า</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>Array2DDemo.java</span><button class="copy-btn">Copy</button></div>
+<pre>int[][] matrix = {
+    {1, 2, 3}, // แถวที่ 0
+    {4, 5, 6}  // แถวที่ 1
+};
+
+for (int row = 0; row &lt; matrix.length; row++) {
+    for (int col = 0; col &lt; matrix[row].length; col++) {
+        System.out.print(matrix[row][col] + " ");
+    }
+    System.out.println(); // ขึ้นบรรทัดใหม่เมื่อจบแต่ละแถว
+}</pre>
+                    </div>
+                </div>
+
+                <div class="tab-panel">
+                    <p><b>ArrayList:</b> โครงสร้างข้อมูลที่ยืดหยุ่นกว่า Array ปกติ สามารถเพิ่ม (<code class="inline">.add()</code>), ดึงค่า (<code class="inline">.get()</code>), แก้ไข (<code class="inline">.set()</code>), และลบข้อมูล (<code class="inline">.remove()</code>) ได้ตลอดเวลา (ต้อง <code class="inline">import java.util.ArrayList;</code> และใช้ Wrapper Class เช่น <code class="inline">Integer, Double, String</code>)</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>ArrayListDemo.java</span><button class="copy-btn">Copy</button></div>
+<pre>import java.util.ArrayList;
+
+public class ArrayListDemo {
+    public static void main(String[] args) {
+        ArrayList&lt;String&gt; courses = new ArrayList&lt;&gt;();
+        courses.add("Java Basics");
+        courses.add("Java OOP");
+        courses.add("HTML5 &amp; XML");
+
+        System.out.println("วิชาที่ 2: " + courses.get(1)); // Java OOP
+        courses.remove(0); // ลบวิชาแรกออก ขนาดจะลดเหลือ 2 ทันที
+        System.out.println("เหลือทั้งหมด: " + courses.size() + " วิชา");
+    }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <b>Pakin Mentonsai</b> — สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยนเรศวร</p>
+        <p>พัฒนาด้วย HTML5, CSS3, JavaScript &amp; XML | อีเมล: <a href="mailto:pakindevx@gmail.com">pakindevx@gmail.com</a></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

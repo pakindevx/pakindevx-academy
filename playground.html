@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 6: PakinDevX Code Studio — Full Java VM &amp; Web Studio | PakinDevX Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .studio-container {
+            position: relative !important;
+            z-index: 50 !important;
+            max-width: 1280px;
+            margin: 24px auto;
+            padding: 0 20px;
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+        .studio-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 24px;
+            color: #e6edf3;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+        .studio-card h2 {
+            margin: 10px 0 8px 0;
+            color: #ffffff;
+            font-size: 1.5rem;
+        }
+        .studio-card p {
+            color: #8b949e;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .studio-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .studio-wrapper {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            margin-top: 16px;
+        }
+        .studio-topbar {
+            background: #161b22;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid #30363d;
+        }
+        .mode-switch {
+            display: flex;
+            background: #0d1117;
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+        }
+        .mode-btn {
+            background: transparent;
+            color: #8b949e;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .mode-btn.active {
+            background: #238636;
+            color: #ffffff;
+        }
+        .studio-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .studio-select {
+            background: #21262d;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            cursor: pointer !important;
+        }
+        .s-btn {
+            background: #21262d;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer !important;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .s-btn:hover { background: #30363d; color: #fff; }
+        .s-btn-run {
+            background: #2ea043;
+            color: #fff;
+            border-color: #2ea043;
+        }
+        .s-btn-run:hover { background: #3fb950; }
+        .auto-label {
+            color: #8b949e;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .studio-workspace {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            min-height: 550px;
+        }
+        .studio-workspace.full-preview {
+            grid-template-columns: 0fr 1fr;
+        }
+        .studio-workspace.full-preview .editor-pane {
+            display: none;
+        }
+        @media (max-width: 900px) {
+            .studio-workspace { grid-template-columns: 1fr; }
+        }
+
+        .editor-pane {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #30363d;
+            background: #0d1117;
+        }
+        .file-tabs {
+            display: flex;
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+        }
+        .file-tab {
+            background: transparent;
+            color: #8b949e;
+            border: none;
+            border-right: 1px solid #30363d;
+            padding: 10px 18px;
+            cursor: pointer !important;
+            font-family: monospace;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .file-tab.active {
+            background: #0d1117;
+            color: #58a6ff;
+            border-top: 2px solid #58a6ff;
+            font-weight: bold;
+        }
+        .code-area-wrap {
+            position: relative;
+            display: flex;
+            flex: 1;
+            min-height: 490px;
+        }
+        .line-numbers {
+            width: 44px;
+            background: #0d1117;
+            color: #484f58;
+            text-align: right;
+            padding: 14px 8px;
+            font-family: 'Fira Code', Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.55;
+            user-select: none;
+            border-right: 1px solid #21262d;
+            overflow: hidden;
+        }
+        .code-textarea {
+            flex: 1;
+            background: #0d1117;
+            color: #e6edf3;
+            border: none;
+            outline: none;
+            resize: none;
+            padding: 14px;
+            font-family: 'Fira Code', Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.55;
+            tab-size: 4;
+            white-space: pre;
+            overflow: auto;
+        }
+
+        .output-pane {
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+        }
+        .preview-header {
+            background: #161b22;
+            color: #8b949e;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #30363d;
+        }
+        #live-frame {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: #fff;
+            min-height: 360px;
+        }
+        .console-box {
+            background: #090c10;
+            color: #c9d1d9;
+            border-top: 1px solid #30363d;
+            height: 130px;
+            display: flex;
+            flex-direction: column;
+            font-family: Consolas, monospace;
+            font-size: 0.85rem;
+        }
+        .console-head {
+            background: #161b22;
+            padding: 4px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #8b949e;
+            font-size: 0.8rem;
+        }
+        #console-logs {
+            padding: 8px 12px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .log-item { margin-bottom: 4px; border-bottom: 1px solid #161b22; padding-bottom: 2px; }
+        .log-err { color: #ff7b72; }
+        .log-info { color: #79c0ff; }
+
+        .stdin-box {
+            background: #0d1117;
+            border-bottom: 1px solid #30363d;
+            padding: 10px 14px;
+        }
+        .stdin-box label {
+            display: block;
+            color: #8b949e;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+        }
+        .stdin-textarea {
+            width: 100%;
+            height: 62px;
+            background: #161b22;
+            color: #e6edf3;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 8px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        .java-terminal {
+            flex: 1;
+            background: #090c10;
+            color: #3fb950;
+            padding: 16px;
+            font-family: 'Fira Code', Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .studio-statusbar {
+            background: #1f6feb;
+            color: #ffffff;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .studio-footer {
+            text-align: center;
+            color: #8b949e;
+            padding: 24px 16px;
+            font-size: 0.9rem;
+        }
+        .studio-footer a { color: #58a6ff; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">&lt;<span>PakinDevX</span> /&gt;</a>
+            <nav>
+                <a href="index.html">หน้าแรก</a>
+                <a href="about.html">ผู้จัดทำ</a>
+                <a href="java_intro.html">1. Java พื้นฐานครบจบ</a>
+                <a href="java_oop.html">2. Java OOP &amp; GUI</a>
+                <a href="java_types.html">3. ตัวแปร &amp; โครงสร้างข้อมูล</a>
+                <a href="java_tricks.html">ทริค &amp; ข้อควรระวัง</a>
+                <a href="html_basics.html">4. HTML5 ครบทุกแท็ก</a>
+                <a href="html_media.html">5. ตาราง ฟอร์ม &amp; สื่อ</a>
+                <a href="playground.html" class="active">6. ทดลองเขียนโค้ด</a>
+                <a href="xml_lessons.html">7. ข้อมูล XML ครบจบ</a>
+                <a href="contact.html">ติดต่อ</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="studio-container">
+        <div class="studio-card">
+            <span class="studio-badge">Chapter 06 • Full Built-in Java Runtime &amp; Web Studio</span>
+            <h2>ห้องทดลองเขียนโค้ด (Java Full Runtime Engine &amp; Web Studio)</h2>
+            <p>รองรับ <b>Java Standard API ครบชุด</b>: <code>String</code> (<code>equalsIgnoreCase</code>, <code>substring</code>, <code>split</code> ฯลฯ), <code>StringBuilder</code>, <code>ArrayList</code>, <code>HashMap</code>, <code>HashSet</code>, <code>Arrays</code>, <code>Scanner</code>, <code>printf</code>, <code>try-catch</code> และ <b>OOP ทุกรูปแบบ</b></p>
+
+            <div class="studio-wrapper">
+                <div class="studio-topbar">
+                    <div class="mode-switch">
+                        <button type="button" class="mode-btn active" id="btn-mode-java">☕ Java Full Runtime (รันในเครื่อง 100%)</button>
+                        <button type="button" class="mode-btn" id="btn-mode-web">🌐 Web Studio (HTML/CSS/JS)</button>
+                    </div>
+
+                    <div class="studio-actions" id="java-controls">
+                        <select class="studio-select" id="java-preset">
+                            <option value="oop">☕ ตัวอย่าง 1: OOP &amp; Polymorphism</option>
+                            <option value="string">☕ ตัวอย่าง 2: String, equalsIgnoreCase &amp; StringBuilder</option>
+                            <option value="collections">☕ ตัวอย่าง 3: ArrayList, HashMap &amp; Arrays.sort</option>
+                            <option value="scanner">☕ ตัวอย่าง 4: Scanner (Stdin) &amp; printf</option>
+                            <option value="abstract">☕ ตัวอย่าง 5: Abstract Class, Interface &amp; try-catch</option>
+                        </select>
+                        <button type="button" class="s-btn s-btn-run" id="btn-run-java">▶ Compile &amp; Run Java</button>
+                    </div>
+
+                    <div class="studio-actions" id="web-controls" style="display: none;">
+                        <select class="studio-select" id="web-preset">
+                            <option value="card">📂 เทมเพลต 1: การ์ดโปรไฟล์ + JS โต้ตอบ</option>
+                            <option value="grade">📂 เทมเพลต 2: โปรแกรมคำนวณเกรด (HTML+JS)</option>
+                            <option value="table">📂 เทมเพลต 3: ตารางและฟอร์ม HTML5</option>
+                        </select>
+                        <label class="auto-label">
+                            <input type="checkbox" id="auto-run" checked> Auto-Run
+                        </label>
+                        <button type="button" class="s-btn s-btn-run" id="btn-run-web">▶ Run</button>
+                        <button type="button" class="s-btn" id="btn-toggle-layout">🖥️ ขยายจอผลลัพธ์</button>
+                        <button type="button" class="s-btn" id="btn-download-html">💾 โหลดไฟล์ .html</button>
+                    </div>
+                </div>
+
+                <div class="studio-workspace" id="studio-workspace">
+                    <div class="editor-pane">
+                        <div class="file-tabs" id="java-tabs">
+                            <button type="button" class="file-tab active">☕ Main.java (Java Full VM)</button>
+                        </div>
+                        <div class="file-tabs" id="web-tabs" style="display: none;">
+                            <button type="button" class="file-tab active" data-tab="html">📄 index.html</button>
+                            <button type="button" class="file-tab" data-tab="css">🎨 style.css</button>
+                            <button type="button" class="file-tab" data-tab="js">⚡ script.js</button>
+                        </div>
+
+                        <div class="code-area-wrap">
+                            <div class="line-numbers" id="line-numbers">1</div>
+                            <textarea id="code-editor" class="code-textarea" spellcheck="false"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="output-pane" id="java-output-pane" style="background: #090c10;">
+                        <div class="preview-header">
+                            <span>&gt;_ Java Console Output</span>
+                            <span id="java-status" style="color: #3fb950;">● Ready</span>
+                        </div>
+                        <div class="stdin-box">
+                            <label for="java-stdin">⌨️ Standard Input (กรอกค่าสำหรับ Scanner ล่วงหน้า คั่นด้วยการขึ้นบรรทัดใหม่):</label>
+                            <textarea id="java-stdin" class="stdin-textarea" placeholder="เช่น&#10;Pakin&#10;88"></textarea>
+                        </div>
+                        <div class="java-terminal" id="java-terminal"></div>
+                    </div>
+
+                    <div class="output-pane" id="web-output-pane" style="display: none;">
+                        <div class="preview-header">
+                            <span>👁️ Live Browser Preview</span>
+                            <span id="preview-status" style="color: #3fb950;">● Ready</span>
+                        </div>
+                        <iframe id="live-frame"></iframe>
+                        <div class="console-box">
+                            <div class="console-head">
+                                <span>&gt;_ JavaScript Console</span>
+                                <button type="button" id="btn-clear-console" style="background:none;border:none;color:#8b949e;cursor:pointer;">ล้าง Console</button>
+                            </div>
+                            <div id="console-logs"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="studio-statusbar">
+                    <span id="status-file">ไฟล์ปัจจุบัน: Main.java</span>
+                    <span id="status-cursor">บรรทัดทั้งหมด: 1 | ตัวอักษร: 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="studio-footer">
+        <p>© 2026 <b>Pakin Mentonsai</b> — สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยนเรศวร</p>
+        <p>พัฒนาด้วย HTML5, CSS3, JavaScript &amp; XML | อีเมล: <a href="mailto:pakindevx@gmail.com">pakindevx@gmail.com</a></p>
+    </div>
+
+    <script>
+        const webPresets = {
+            card: {
+                html: '<div class="profile-card">\n  <span class="badge">IT Student • NU</span>\n  <h2>สวัสดี! ฉันคือ PakinDevX</h2>\n  <p>ลองแก้ไขโค้ด HTML, CSS หรือ JS ในแท็บด้านซ้าย แล้วดูผลลัพธ์เปลี่ยนแบบเรียลไทม์!</p>\n  <button id="btn-count" onclick="addClick()">คลิกทดสอบ JS (0)</button>\n</div>',
+                css: 'body {\n  font-family: "Segoe UI", Tahoma, sans-serif;\n  background: linear-gradient(135deg, #0f172a, #1e293b);\n  color: #f8fafc;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 90vh;\n  margin: 0;\n}\n.profile-card {\n  background: rgba(30, 41, 59, 0.9);\n  border: 1px solid #38bdf8;\n  border-radius: 16px;\n  padding: 28px;\n  max-width: 380px;\n  text-align: center;\n  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.2);\n}\n.badge {\n  background: #0284c7;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-size: 12px;\n  font-weight: bold;\n}\nbutton {\n  margin-top: 14px;\n  background: #38bdf8;\n  color: #0f172a;\n  border: none;\n  padding: 10px 20px;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}',
+                js: 'let count = 0;\nfunction addClick() {\n  count++;\n  document.getElementById("btn-count").innerText = "คลิกทดสอบ JS (" + count + ")";\n  console.log("กดปุ่มครั้งที่: " + count);\n}'
+            },
+            grade: {
+                html: '<div class="box">\n  <h2>โปรแกรมตัดเกรดอัตโนมัติ</h2>\n  <input type="number" id="score" placeholder="กรอกคะแนน (0-100)" value="82">\n  <button onclick="checkGrade()">คำนวณเกรด</button>\n  <h3 id="result">ผลลัพธ์: รอคำนวณ</h3>\n</div>',
+                css: 'body { font-family: Tahoma, sans-serif; background: #f1f5f9; padding: 30px; }\n.box { background: white; padding: 24px; border-radius: 12px; max-width: 360px; margin: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }\ninput, button { width: 100%; padding: 10px; margin-top: 10px; box-sizing: border-box; border-radius: 6px; border: 1px solid #cbd5e1; }\nbutton { background: #2563eb; color: white; border: none; font-weight: bold; cursor: pointer; }',
+                js: 'function checkGrade() {\n  const s = Number(document.getElementById("score").value);\n  let g = s >= 80 ? "A" : s >= 70 ? "B" : s >= 60 ? "C" : s >= 50 ? "D" : "F";\n  document.getElementById("result").innerText = "คะแนน " + s + " ได้เกรด: " + g;\n  console.log("คำนวณเกรดสำเร็จ -> " + g);\n}'
+            },
+            table: {
+                html: '<h3>ตารางรายวิชา 254175 OOP</h3>\n<table>\n  <thead>\n    <tr><th>หัวข้อ</th><th>คีย์เวิร์ด</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>การสืบทอด</td><td>extends</td></tr>\n    <tr><td>อินเทอร์เฟซ</td><td>implements</td></tr>\n  </tbody>\n</table>',
+                css: 'body { font-family: Tahoma, sans-serif; padding: 20px; }\ntable { width: 100%; border-collapse: collapse; margin-top: 10px; }\nth, td { border: 1px solid #94a3b8; padding: 10px; text-align: left; }\nth { background: #1e293b; color: white; }',
+                js: 'console.log("โหลดตารางข้อมูลเรียบร้อย!");'
+            }
+        };
+
+        const javaPresets = {
+            oop: {
+                code: 'class Animal {\n    protected String name;\n    public Animal(String name) { this.name = name; }\n    public void speak() { System.out.println(name + " ส่งเสียงร้อง"); }\n}\n\nclass Dog extends Animal {\n    public Dog(String name) { super(name); }\n    @Override\n    public void speak() { System.out.println(name + " เห่า: โฮ่ง โฮ่ง!"); }\n}\n\nclass Cat extends Animal {\n    public Cat(String name) { super(name); }\n    @Override\n    public void speak() { System.out.println(name + " ร้อง: เมี้ยว~"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Animal[] zoo = { new Dog("โบ้"), new Cat("มะลิ"), new Dog("ถุงเงิน") };\n        for (Animal a : zoo) {\n            a.speak();\n        }\n    }\n}',
+                stdin: ''
+            },
+            string: {
+                code: 'public class Main {\n    public static void main(String[] args) {\n        String s1 = "PakinDevX";\n        String s2 = "pakindevx";\n        System.out.println("equals: " + s1.equals(s2));\n        System.out.println("equalsIgnoreCase: " + s1.equalsIgnoreCase(s2));\n        System.out.println("substring(0, 5): " + s1.substring(0, 5));\n        System.out.println("toUpperCase: " + s2.toUpperCase());\n\n        StringBuilder sb = new StringBuilder("Java");\n        sb.append(" OOP 254175");\n        System.out.println("StringBuilder: " + sb.toString());\n    }\n}',
+                stdin: ''
+            },
+            collections: {
+                code: 'import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> list = new ArrayList<>();\n        list.add("Java");\n        list.add("HTML5");\n        list.add("XML");\n        System.out.println("ArrayList: " + list + " (ขนาด: " + list.size() + ")");\n\n        HashMap<String, Integer> scores = new HashMap<>();\n        scores.put("Midterm", 35);\n        scores.put("Final", 45);\n        System.out.println("คะแนนรวม: " + (scores.get("Midterm") + scores.get("Final")));\n\n        int[] nums = {40, 10, 50, 20, 30};\n        Arrays.sort(nums);\n        System.out.println("Sorted Array: " + Arrays.toString(nums));\n    }\n}',
+                stdin: ''
+            },
+            scanner: {
+                code: 'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String name = sc.nextLine();\n        int score = sc.nextInt();\n        double gpa = 3.4567;\n\n        System.out.printf("นักศึกษา: %s | คะแนน: %d | GPA: %.2f%n", name, score, gpa);\n        if (score >= 80 && name.equalsIgnoreCase("pakin")) {\n            System.out.println("สถานะ: ยอดเยี่ยม (เกรด A)");\n        }\n    }\n}',
+                stdin: 'Pakin\n88'
+            },
+            abstract: {
+                code: 'interface Gradable {\n    String getStatus();\n}\n\nabstract class Student implements Gradable {\n    protected String name;\n    protected int score;\n    public Student(String name, int score) {\n        this.name = name;\n        this.score = score;\n    }\n}\n\nclass Undergrad extends Student {\n    public Undergrad(String name, int score) { super(name, score); }\n    @Override\n    public String getStatus() {\n        return name + " (ป.ตรี): " + (score > 70 ? "ผ่านเกณฑ์" : "ไม่ผ่าน");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        try {\n            Student s = new Undergrad("Pakin", 82);\n            System.out.println(s.getStatus());\n        } catch (Exception e) {\n            System.out.println("Error: " + e.getMessage());\n        }\n    }\n}',
+                stdin: ''
+            }
+        };
+
+        let currentMode = 'java';
+        let currentWebTab = 'html';
+        let webCode = Object.assign({}, webPresets.card);
+        let javaCode = javaPresets.oop.code;
+
+        const editor = document.getElementById('code-editor');
+        const lineNumbers = document.getElementById('line-numbers');
+
+        function updateEditorUI() {
+            const lines = editor.value.split('\n').length;
+            lineNumbers.innerHTML = Array.from({ length: lines }, function(_, i) { return i + 1; }).join('<br>');
+            document.getElementById('status-cursor').innerText = 'บรรทัดทั้งหมด: ' + lines + ' | ตัวอักษร: ' + editor.value.length;
+        }
+
+        editor.addEventListener('scroll', function() {
+            lineNumbers.scrollTop = editor.scrollTop;
+        });
+
+        editor.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                const start = this.selectionStart;
+                const end = this.selectionEnd;
+                this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
+                this.selectionStart = this.selectionEnd = start + 4;
+                handleInput();
+            } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                if (currentMode === 'web') runWebCode();
+                else runJavaCode();
+            }
+        });
+
+        editor.addEventListener('input', handleInput);
+
+        function handleInput() {
+            if (currentMode === 'web') {
+                webCode[currentWebTab] = editor.value;
+                if (document.getElementById('auto-run').checked) runWebCode();
+            } else {
+                javaCode = editor.value;
+            }
+            updateEditorUI();
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.getElementById('btn-mode-web').classList.toggle('active', mode === 'web');
+            document.getElementById('btn-mode-java').classList.toggle('active', mode === 'java');
+
+            document.getElementById('web-controls').style.display = mode === 'web' ? 'flex' : 'none';
+            document.getElementById('java-controls').style.display = mode === 'java' ? 'flex' : 'none';
+
+            document.getElementById('web-tabs').style.display = mode === 'web' ? 'flex' : 'none';
+            document.getElementById('java-tabs').style.display = mode === 'java' ? 'flex' : 'none';
+
+            document.getElementById('web-output-pane').style.display = mode === 'web' ? 'flex' : 'none';
+            document.getElementById('java-output-pane').style.display = mode === 'java' ? 'flex' : 'none';
+
+            if (mode === 'web') {
+                editor.value = webCode[currentWebTab];
+                document.getElementById('status-file').innerText = 'ไฟล์ปัจจุบัน: ' + (currentWebTab === 'html' ? 'index.html' : currentWebTab === 'css' ? 'style.css' : 'script.js');
+                runWebCode();
+            } else {
+                editor.value = javaCode;
+                document.getElementById('status-file').innerText = 'ไฟล์ปัจจุบัน: Main.java';
+                runJavaCode();
+            }
+            updateEditorUI();
+        }
+
+        function runWebCode() {
+            const frame = document.getElementById('live-frame');
+            const openScript = '<' + 'script>';
+            const closeScript = '</' + 'script>';
+            const hookCode = openScript +
+                '(function(){' +
+                'const send = function(type, args){ window.parent.postMessage({ source: "studio-console", type: type, msg: args.map(function(a){ return typeof a === "object" ? JSON.stringify(a) : String(a); }).join(" ") }, "*"); };' +
+                'console.log = function(){ send("info", Array.from(arguments)); };' +
+                'console.error = function(){ send("err", Array.from(arguments)); };' +
+                'window.onerror = function(m, s, l){ send("err", [m + " (บรรทัด " + l + ")"]); };' +
+                '})();' +
+                closeScript;
+
+            const fullDoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>' +
+                webCode.css + '</style>' + hookCode + '</head><body>' +
+                webCode.html + openScript + webCode.js + closeScript + '</body></html>';
+
+            frame.srcdoc = fullDoc;
+        }
+
+        // =========================================================================
+        // Java Standard Library Polyfill (String, StringBuilder, Collections, Math, etc.)
+        // =========================================================================
+        function setupJavaRuntime() {
+            // String methods ใน Java
+            String.prototype.equals = function(other) {
+                return other !== null && other !== undefined && String(this) === String(other);
+            };
+            String.prototype.equalsIgnoreCase = function(other) {
+                return other !== null && other !== undefined && String(this).toLowerCase() === String(other).toLowerCase();
+            };
+            String.prototype.compareTo = function(other) {
+                const a = String(this), b = String(other);
+                return a < b ? -1 : a > b ? 1 : 0;
+            };
+            String.prototype.compareToIgnoreCase = function(other) {
+                const a = String(this).toLowerCase(), b = String(other).toLowerCase();
+                return a < b ? -1 : a > b ? 1 : 0;
+            };
+            String.prototype.contains = function(s) {
+                return String(this).indexOf(String(s)) !== -1;
+            };
+            String.prototype.isEmpty = function() {
+                return String(this).length === 0;
+            };
+            String.prototype.isBlank = function() {
+                return String(this).trim().length === 0;
+            };
+            String.prototype.toCharArray = function() {
+                return String(this).split('');
+            };
+            String.prototype.replaceFirst = function(regex, rep) {
+                return String(this).replace(new RegExp(regex), rep);
+            };
+
+            // Static String helpers
+            String.valueOf = function(v) { return String(v); };
+            String.join = function(delim) {
+                const items = Array.prototype.slice.call(arguments, 1);
+                if (items.length === 1 && Array.isArray(items[0])) return items[0].join(delim);
+                return items.join(delim);
+            };
+            String.format = function(fmt) {
+                const args = Array.prototype.slice.call(arguments, 1);
+                let idx = 0;
+                return String(fmt).replace(/%n/g, '\n').replace(/%%|%([+-]?\d*(?:\.\d+)?)([sdfcbxX])/g, function(m, spec, type) {
+                    if (m === '%%') return '%';
+                    const val = args[idx++];
+                    if (type === 'd') return String(Math.trunc(Number(val)));
+                    if (type === 'f') {
+                        const precMatch = spec.match(/\.(\d+)/);
+                        const prec = precMatch ? parseInt(precMatch[1], 10) : 6;
+                        return Number(val).toFixed(prec);
+                    }
+                    if (type === 'b') return Boolean(val) ? 'true' : 'false';
+                    if (type === 'c') return String(val).charAt(0);
+                    return String(val);
+                });
+            };
+        }
+
+        // หาคลาสที่มี static void main จริงๆ
+        function findMainClassName(cleanCode) {
+            const classRegex = /\bclass\s+([A-Za-z_]\w*)[^{]*\{/g;
+            let match;
+            while ((match = classRegex.exec(cleanCode)) !== null) {
+                const className = match[1];
+                let depth = 1;
+                let idx = classRegex.lastIndex;
+                while (idx < cleanCode.length && depth > 0) {
+                    if (cleanCode[idx] === '{') depth++;
+                    else if (cleanCode[idx] === '}') depth--;
+                    idx++;
+                }
+                const classBody = cleanCode.slice(classRegex.lastIndex, idx - 1);
+                if (/\bstatic\s+void\s+main\s*\(/.test(classBody)) {
+                    return className;
+                }
+            }
+            return null;
+        }
+
+        // ตัวแปลภาษา Java -> JS แบบครอบคลุมทุกโครงสร้าง
+        function transpileJavaToJS(rawJava) {
+            const strings = [];
+            let code = rawJava
+                .replace(/\/\*[\s\S]*?\*\//g, '')
+                .replace(/\/\/.*$/gm, '');
+
+            // เก็บ String Literals และ Char Literals
+            code = code.replace(/"(?:\\.|[^"\\])*"/g, function(match) {
+                strings.push(match);
+                return '__STR_' + (strings.length - 1) + '__';
+            });
+            code = code.replace(/'(?:\\.|[^'\\])'/g, function(match) {
+                strings.push(match);
+                return '__STR_' + (strings.length - 1) + '__';
+            });
+
+            const openBraces = (code.match(/\{/g) || []).length;
+            const closeBraces = (code.match(/\}/g) || []).length;
+            if (openBraces !== closeBraces) {
+                throw new Error('SyntaxError: จำนวนวงเล็บปีกกา { และ } ไม่สมดุลกัน (' + openBraces + ' vs ' + closeBraces + ')');
+            }
+            if (!/\bclass\s+\w+/.test(code)) {
+                throw new Error('CompileError: ไม่พบการประกาศ class ในไฟล์');
+            }
+            if (!/\bmain\s*\(/.test(code)) {
+                throw new Error('CompileError: ไม่พบเมธอดหลัก public static void main(String[] args)');
+            }
+
+            // เช็กการสั่ง new abstract class หรือ interface
+            const abstractNames = [];
+            let mAbs;
+            const absRegex = /\b(?:abstract\s+class|interface)\s+([A-Za-z_]\w*)/g;
+            while ((mAbs = absRegex.exec(code)) !== null) {
+                abstractNames.push(mAbs[1]);
+            }
+            for (let i = 0; i < abstractNames.length; i++) {
+                const badNew = new RegExp('\\bnew\\s+' + abstractNames[i] + '\\s*\\(');
+                if (badNew.test(code)) {
+                    throw new Error('CompileError: ' + abstractNames[i] + ' is abstract/interface; cannot be instantiated (ห้ามสั่ง new)');
+                }
+            }
+
+            // แปลง Interface, Abstract Class และ Generics <...>
+            code = code.replace(/\binterface\s+([A-Za-z_]\w*)\s*\{[\s\S]*?\}/g, 'class $1 {}');
+            code = code.replace(/\babstract\s+class\b/g, 'class');
+            code = code.replace(/\bimplements\s+[A-Za-z_][\w,\s<>]*/g, '');
+            code = code.replace(/<\s*[A-Za-z_][\w\s,?<>[\]]*\s*>/g, ''); // ลบ Generics เช่น <String>, <String, Integer>, <>
+
+            const classNames = [];
+            code = code.replace(/\b(?:public\s+|final\s+)*class\s+([A-Za-z_]\w*)/g, function(_, cname) {
+                classNames.push(cname);
+                return 'class ' + cname;
+            });
+
+            const entryClass = findMainClassName(code) || classNames[classNames.length - 1];
+
+            // แปลง Constructor ของแต่ละคลาส
+            classNames.forEach(function(cname) {
+                const ctorRegex = new RegExp('\\b(?:public|private|protected)?\\s*' + cname + '\\s*\\(([^)]*)\\)\\s*\\{', 'g');
+                code = code.replace(ctorRegex, function(_, params) {
+                    const cleanParams = params.split(',').map(function(p) {
+                        const parts = p.trim().replace(/\[\]/g, '').split(/\s+/);
+                        return parts[parts.length - 1];
+                    }).filter(Boolean).join(', ');
+                    return 'constructor(' + cleanParams + ') {';
+                });
+            });
+
+            // ลบ Annotations, import, package
+            code = code.replace(/@[A-Za-z_]\w*\b/g, '');
+            code = code.replace(/\bimport\s+[\w.*]+;/g, '');
+            code = code.replace(/\bpackage\s+[\w.]+;/g, '');
+
+            // แปลง Fields ในคลาส
+            code = code.replace(/\b(?:public|private|protected)\s+static\s+(?:final\s+)?(?:int|double|float|long|short|byte|boolean|String|char|[A-Z]\w*)(?:\[\])*\s+/g, 'static ');
+            code = code.replace(/^\s*(?:public|private|protected)\s+(?:final\s+)?(?:int|double|float|long|short|byte|boolean|String|char|[A-Z]\w*)(?:\[\])*\s+[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*\s*;/gm, '');
+            code = code.replace(/^\s*(?:public|private|protected)\s+(?:final\s+)?(?:int|double|float|long|short|byte|boolean|String|char|[A-Z]\w*)\s+([A-Za-z_]\w*\s*=)/gm, '$1');
+
+            // แปลง Method Signatures (รวมทั้งเมธอดที่คืนค่าทุกชนิด)
+            const returnTypes = '(?:void|int|double|float|long|short|byte|boolean|String|char|Object|[A-Z][A-Za-z0-9_]*)(?:\\[\\])*';
+            const methodRegex = new RegExp('\\b(?:public|private|protected)?\\s*(static\\s+)?(?:final\\s+|abstract\\s+|synchronized\\s+)?' + returnTypes + '\\s+([a-zA-Z_]\\w*)\\s*\\(([^)]*)\\)\\s*(?:throws\\s+[\\w,\\s]+)?\\{', 'g');
+            code = code.replace(methodRegex, function(_, isStatic, mname, params) {
+                if (mname === 'if' || mname === 'for' || mname === 'while' || mname === 'switch' || mname === 'catch') return _;
+                const cleanParams = params.split(',').map(function(p) {
+                    const parts = p.trim().replace(/\[\]/g, '').replace(/\.\.\./g, '').split(/\s+/);
+                    return parts[parts.length - 1];
+                }).filter(Boolean).join(', ');
+                return (isStatic ? 'static ' : '') + mname + '(' + cleanParams + ') {';
+            });
+
+            // แปลง Loops, Arrays, Variables, Casting, Exceptions
+            code = code.replace(/for\s*\(\s*(?:final\s+)?[A-Za-z_]\w*(?:\[\])*\s+([A-Za-z_]\w*)\s*:\s*([^)]+)\)/g, 'for (let $1 of $2)');
+            code = code.replace(/\b(?:int|double|float|long|short|byte|boolean|String|char|[A-Z]\w*)\[\]\s+([A-Za-z_]\w*)\s*=\s*\{([^;]*)\}\s*;/g, 'let $1 = [$2];');
+            code = code.replace(/\bnew\s+(?:int|double|float|long|short|byte)\[([^\]]+)\]/g, 'new Array($1).fill(0)');
+            code = code.replace(/\bnew\s+boolean\[([^\]]+)\]/g, 'new Array($1).fill(false)');
+            code = code.replace(/\bnew\s+(?:String|[A-Z]\w*)\[([^\]]+)\]/g, 'new Array($1).fill(null)');
+            code = code.replace(/\b(?:final\s+)?(?:int|double|float|long|short|byte|boolean|String|char|[A-Z][A-Za-z0-9_]*)(?:\[\])*\s+([a-z_]\w*\s*(?:=|;|,))/g, 'let $1');
+
+            // Type Casting
+            code = code.replace(/\(\s*(?:double|float)\s*\)\s*([A-Za-z_][\w.()]*)/g, 'Number($1)');
+            code = code.replace(/\(\s*(?:int|long|short|byte)\s*\)\s*([A-Za-z_][\w.()]*)/g, 'Math.trunc($1)');
+            code = code.replace(/\(\s*String\s*\)\s*([A-Za-z_][\w.()]*)/g, 'String($1)');
+
+            // Suffixes และ try-catch
+            code = code.replace(/\b(\d+(?:\.\d+)?)[fFdDlL]\b/g, '$1');
+            code = code.replace(/catch\s*\(\s*[A-Za-z_][\w.|]*\s+([A-Za-z_]\w*)\s*\)/g, 'catch ($1)');
+
+            // แปลง .length() ของ String เป็น .length แต่ถ้าเป็นของ ArrayList (.size()) ยังใช้ได้ปกติ
+            code = code.replace(/\.length\s*\(\s*\)/g, '.length');
+
+            // Scanner และ System.out
+            code = code.replace(/new\s+Scanner\s*\(\s*System\.in\s*\)/g, 'new Scanner(__stdin)');
+            code = code.replace(/System\.out\.println\s*\(/g, '__println(');
+            code = code.replace(/System\.out\.print\s*\(/g, '__print(');
+            code = code.replace(/System\.out\.printf\s*\(/g, '__printf(');
+            code = code.replace(/System\.err\.println\s*\(/g, '__println(');
+
+            // คืนค่า String Literals
+            code = code.replace(/__STR_(\d+)__/g, function(_, idx) {
+                return strings[Number(idx)];
+            });
+
+            return code + '\n' + entryClass + '.main([]);';
+        }
+
+        function runJavaCode() {
+            const term = document.getElementById('java-terminal');
+            const status = document.getElementById('java-status');
+            const stdinData = document.getElementById('java-stdin').value;
+
+            setupJavaRuntime();
+
+            let outputBuffer = '';
+            const __println = function(val) {
+                outputBuffer += (val === undefined ? '' : (Array.isArray(val) ? '[' + val.join(', ') + ']' : String(val))) + '\n';
+            };
+            const __print = function(val) {
+                outputBuffer += (val === undefined ? '' : (Array.isArray(val) ? '[' + val.join(', ') + ']' : String(val)));
+            };
+            const __printf = function() {
+                outputBuffer += String.format.apply(null, arguments);
+            };
+
+            // Built-in Java Standard Classes
+            class Scanner {
+                constructor(inputStr) {
+                    const str = typeof inputStr === 'string' ? inputStr : stdinData;
+                    this.lines = str.split(/\r?\n/);
+                    this.lineIdx = 0;
+                    this.tokens = str.trim() ? str.trim().split(/\s+/) : [];
+                    this.tokenIdx = 0;
+                }
+                hasNext() { return this.tokenIdx < this.tokens.length; }
+                hasNextLine() { return this.lineIdx < this.lines.length; }
+                hasNextInt() { return this.hasNext() && !isNaN(parseInt(this.tokens[this.tokenIdx], 10)); }
+                nextLine() { return this.lineIdx < this.lines.length ? this.lines[this.lineIdx++] : ''; }
+                next() {
+                    if (this.tokenIdx >= this.tokens.length) throw new Error('NoSuchElementException: ไม่มีข้อมูลให้ Scanner อ่านเพิ่มเติม กรุณากรอกในช่อง Standard Input');
+                    return this.tokens[this.tokenIdx++];
+                }
+                nextInt() {
+                    const v = parseInt(this.next(), 10);
+                    if (isNaN(v)) throw new Error('InputMismatchException: ค่าที่กรอกไม่ใช่จำนวนเต็ม (int)');
+                    return v;
+                }
+                nextDouble() {
+                    const v = parseFloat(this.next());
+                    if (isNaN(v)) throw new Error('InputMismatchException: ค่าที่กรอกไม่ใช่ตัวเลขทศนิยม (double)');
+                    return v;
+                }
+                nextBoolean() { return this.next().toLowerCase() === 'true'; }
+                close() {}
+            }
+
+            class StringBuilder {
+                constructor(init) { this.buf = init !== undefined ? String(init) : ''; }
+                append(v) { this.buf += String(v); return this; }
+                insert(offset, v) { this.buf = this.buf.slice(0, offset) + String(v) + this.buf.slice(offset); return this; }
+                delete(start, end) { this.buf = this.buf.slice(0, start) + this.buf.slice(end); return this; }
+                deleteCharAt(idx) { return this.delete(idx, idx + 1); }
+                reverse() { this.buf = this.buf.split('').reverse().join(''); return this; }
+                length() { return this.buf.length; }
+                charAt(i) { return this.buf.charAt(i); }
+                substring(s, e) { return e !== undefined ? this.buf.substring(s, e) : this.buf.substring(s); }
+                toString() { return this.buf; }
+            }
+            const StringBuffer = StringBuilder;
+
+            class ArrayList {
+                constructor(init) { this.items = Array.isArray(init) ? init.slice() : []; }
+                add(idxOrVal, val) {
+                    if (arguments.length === 2) this.items.splice(idxOrVal, 0, val);
+                    else this.items.push(idxOrVal);
+                    return true;
+                }
+                get(i) {
+                    if (i < 0 || i >= this.items.length) throw new Error('IndexOutOfBoundsException: Index ' + i + ', Size ' + this.items.length);
+                    return this.items[i];
+                }
+                set(i, v) { const old = this.items[i]; this.items[i] = v; return old; }
+                remove(idxOrObj) {
+                    if (typeof idxOrObj === 'number') return this.items.splice(idxOrObj, 1)[0];
+                    const idx = this.items.indexOf(idxOrObj);
+                    if (idx !== -1) { this.items.splice(idx, 1); return true; }
+                    return false;
+                }
+                size() { return this.items.length; }
+                isEmpty() { return this.items.length === 0; }
+                contains(v) { return this.items.indexOf(v) !== -1; }
+                indexOf(v) { return this.items.indexOf(v); }
+                clear() { this.items = []; }
+                [Symbol.iterator]() { return this.items[Symbol.iterator](); }
+                toString() { return '[' + this.items.join(', ') + ']'; }
+            }
+            const LinkedList = ArrayList;
+
+            class HashMap {
+                constructor() { this.map = new Map(); }
+                put(k, v) { const prev = this.map.get(k); this.map.set(k, v); return prev !== undefined ? prev : null; }
+                get(k) { return this.map.has(k) ? this.map.get(k) : null; }
+                getOrDefault(k, def) { return this.map.has(k) ? this.map.get(k) : def; }
+                containsKey(k) { return this.map.has(k); }
+                containsValue(v) { for (let val of this.map.values()) if (val === v) return true; return false; }
+                remove(k) { const prev = this.get(k); this.map.delete(k); return prev; }
+                size() { return this.map.size; }
+                isEmpty() { return this.map.size === 0; }
+                clear() { this.map.clear(); }
+                keySet() { return Array.from(this.map.keys()); }
+                values() { return Array.from(this.map.values()); }
+                toString() {
+                    const pairs = [];
+                    this.map.forEach((v, k) => pairs.push(k + '=' + v));
+                    return '{' + pairs.join(', ') + '}';
+                }
+            }
+
+            class HashSet {
+                constructor() { this.set = new Set(); }
+                add(v) { const has = this.set.has(v); this.set.add(v); return !has; }
+                contains(v) { return this.set.has(v); }
+                remove(v) { return this.set.delete(v); }
+                size() { return this.set.size; }
+                isEmpty() { return this.set.size === 0; }
+                clear() { this.set.clear(); }
+                [Symbol.iterator]() { return this.set[Symbol.iterator](); }
+                toString() { return '[' + Array.from(this.set).join(', ') + ']'; }
+            }
+
+            const Arrays = {
+                sort: function(arr) { arr.sort((a, b) => (typeof a === 'number' && typeof b === 'number') ? a - b : String(a).localeCompare(String(b))); },
+                toString: function(arr) { return '[' + arr.join(', ') + ']'; },
+                fill: function(arr, val) { arr.fill(val); },
+                copyOf: function(arr, len) { return arr.slice(0, len); }
+            };
+
+            const Collections = {
+                sort: function(list) { Arrays.sort(list.items || list); },
+                reverse: function(list) { (list.items || list).reverse(); },
+                max: function(list) { return Math.max.apply(null, list.items || list); },
+                min: function(list) { return Math.min.apply(null, list.items || list); }
+            };
+
+            const Integer = {
+                parseInt: function(s, radix) { return parseInt(s, radix || 10); },
+                valueOf: function(s) { return parseInt(s, 10); },
+                toString: function(n) { return String(n); },
+                MAX_VALUE: 2147483647,
+                MIN_VALUE: -2147483648
+            };
+
+            const Double = {
+                parseDouble: function(s) { return parseFloat(s); },
+                valueOf: function(s) { return parseFloat(s); },
+                toString: function(n) { return String(n); }
+            };
+
+            const Boolean = {
+                parseBoolean: function(s) { return String(s).toLowerCase() === 'true'; }
+            };
+
+            const Character = {
+                isDigit: function(c) { return /^[0-9]$/.test(String(c)); },
+                isLetter: function(c) { return /^[a-zA-Z\u0E00-\u0E7F]$/.test(String(c)); },
+                isUpperCase: function(c) { const s = String(c); return s === s.toUpperCase() && s !== s.toLowerCase(); },
+                isLowerCase: function(c) { const s = String(c); return s === s.toLowerCase() && s !== s.toUpperCase(); },
+                toUpperCase: function(c) { return String(c).toUpperCase(); },
+                toLowerCase: function(c) { return String(c).toLowerCase(); }
+            };
+
+            class Exception extends Error {
+                constructor(msg) { super(msg || 'Exception'); this.name = 'Exception'; }
+                getMessage() { return this.message; }
+            }
+            const RuntimeException = Exception;
+            const ArithmeticException = Exception;
+            const IllegalArgumentException = Exception;
+
+            try {
+                const compiledJS = transpileJavaToJS(javaCode);
+                const runner = new Function(
+                    '__println', '__print', '__printf', '__stdin',
+                    'Scanner', 'StringBuilder', 'StringBuffer',
+                    'ArrayList', 'LinkedList', 'HashMap', 'HashSet',
+                    'Arrays', 'Collections', 'Integer', 'Double', 'Boolean', 'Character',
+                    'Exception', 'RuntimeException', 'ArithmeticException', 'IllegalArgumentException',
+                    compiledJS
+                );
+                runner(
+                    __println, __print, __printf, stdinData,
+                    Scanner, StringBuilder, StringBuffer,
+                    ArrayList, LinkedList, HashMap, HashSet,
+                    Arrays, Collections, Integer, Double, Boolean, Character,
+                    Exception, RuntimeException, ArithmeticException, IllegalArgumentException
+                );
+
+                status.textContent = '● Exit Code 0 (Success)';
+                status.style.color = '#3fb950';
+                term.style.color = '#3fb950';
+                term.textContent = '$ javac Main.java && java Main\n----------------------------------------\n' +
+                    (outputBuffer.length > 0 ? outputBuffer : '(รันสำเร็จ — ไม่มีข้อความแสดงผลบนหน้าจอ)');
+            } catch (err) {
+                status.textContent = '✖ Error';
+                status.style.color = '#ff7b72';
+                term.style.color = '#ff7b72';
+                term.textContent = '❌ เกิดข้อผิดพลาดในการคอมไพล์หรือรันโค้ด:\n' + err.message;
+            }
+        }
+
+        document.getElementById('btn-mode-web').onclick = function() { switchMode('web'); };
+        document.getElementById('btn-mode-java').onclick = function() { switchMode('java'); };
+        document.getElementById('btn-run-web').onclick = runWebCode;
+        document.getElementById('btn-run-java').onclick = runJavaCode;
+
+        document.getElementById('web-preset').onchange = function() {
+            webCode = Object.assign({}, webPresets[this.value]);
+            editor.value = webCode[currentWebTab];
+            updateEditorUI();
+            runWebCode();
+        };
+
+        document.getElementById('java-preset').onchange = function() {
+            const preset = javaPresets[this.value];
+            javaCode = preset.code;
+            document.getElementById('java-stdin').value = preset.stdin;
+            editor.value = javaCode;
+            updateEditorUI();
+            runJavaCode();
+        };
+
+        document.querySelectorAll('#web-tabs .file-tab').forEach(function(btn) {
+            btn.onclick = function() {
+                currentWebTab = this.getAttribute('data-tab');
+                document.querySelectorAll('#web-tabs .file-tab').forEach(function(t) { t.classList.remove('active'); });
+                this.classList.add('active');
+                editor.value = webCode[currentWebTab];
+                document.getElementById('status-file').innerText = 'ไฟล์ปัจจุบัน: ' + (currentWebTab === 'html' ? 'index.html' : currentWebTab === 'css' ? 'style.css' : 'script.js');
+                updateEditorUI();
+            };
+        });
+
+        document.getElementById('btn-toggle-layout').onclick = function() {
+            document.getElementById('studio-workspace').classList.toggle('full-preview');
+        };
+
+        document.getElementById('btn-clear-console').onclick = function() {
+            document.getElementById('console-logs').innerHTML = '';
+        };
+
+        document.getElementById('btn-download-html').onclick = function() {
+            const openScript = '<' + 'script>';
+            const closeScript = '</' + 'script>';
+            const fullDoc = '<!DOCTYPE html>\n<html lang="th">\n<head>\n<meta charset="UTF-8">\n<title>PakinDevX Export</title>\n<style>\n' +
+                webCode.css + '\n</style>\n</head>\n<body>\n' + webCode.html + '\n' + openScript + '\n' + webCode.js + '\n' + closeScript + '\n</body>\n</html>';
+            const blob = new Blob([fullDoc], { type: 'text/html' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'pakindevx_project.html';
+            a.click();
+        };
+
+        window.addEventListener('message', function(e) {
+            if (e.data && e.data.source === 'studio-console') {
+                const logs = document.getElementById('console-logs');
+                const div = document.createElement('div');
+                div.className = 'log-item ' + (e.data.type === 'err' ? 'log-err' : 'log-info');
+                div.textContent = (e.data.type === 'err' ? '✖ ' : '› ') + e.data.msg;
+                logs.appendChild(div);
+                logs.scrollTop = logs.scrollHeight;
+            }
+        });
+
+        editor.value = javaCode;
+        updateEditorUI();
+        runJavaCode();
+    </script>
+</body>
+</html>

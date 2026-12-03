@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 2: Java OOP &amp; GUI ครบจบตามหลักสูตร | PakinDevX Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">&lt;<span>PakinDevX</span> /&gt;</a>
+            <nav>
+                <a href="index.html">หน้าแรก</a>
+                <a href="about.html">ผู้จัดทำ</a>
+                <a href="java_intro.html">1. Java พื้นฐานครบจบ</a>
+                <a href="java_oop.html" class="active">2. Java OOP &amp; GUI</a>
+                <a href="java_types.html">3. ตัวแปร &amp; โครงสร้างข้อมูล</a>
+                <a href="html_basics.html">4. HTML5 ครบทุกแท็ก</a>
+                <a href="html_media.html">5. ตาราง ฟอร์ม &amp; สื่อ</a>
+                <a href="playground.html">6. ทดลองเขียนโค้ด</a>
+                <a href="xml_lessons.html">7. ข้อมูล XML ครบจบ</a>
+                <a href="contact.html">ติดต่อ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- บทนำ & โครงสร้าง OOP -->
+        <div class="card">
+            <span class="pill">254175 OOP • Complete Midterm &amp; Final Guide</span>
+            <h2>เจาะลึก Java OOP ตั้งแต่พื้นฐานจนถึง GUI (ครบทุกบท)</h2>
+            <p>สรุปเนื้อหาครบตามหลักสูตรตั้งแต่ <b>Class &amp; Object, Encapsulation, UML, Static &amp; Overloading</b> ไปจนถึง <b>Inheritance, Polymorphism, Abstract Class, Interface</b> และการพัฒนาส่วนต่อประสานกราฟิก <b>Java Swing GUI &amp; Layout Managers</b></p>
+
+            <div class="callout">
+                <strong>🏠 ภาพจำหลักของ OOP:</strong><br>
+                • <b>Class (พิมพ์เขียว):</b> ประกอบด้วย 3 ส่วนคือ <b>Field</b> (คุณสมบัติ — ควรตั้งเป็น <code class="inline">private</code>), <b>Method</b> (พฤติกรรม — ตั้งเป็น <code class="inline">public</code>), และ <b>Constructor</b> (ตัวสร้างวัตถุที่ทำงานทันทีเมื่อสั่ง <code class="inline">new</code>)<br>
+                • <b>กฎเหล็ก Constructor:</b> ชื่อต้องตรงกับชื่อ Class เป๊ะ และ<b>ห้ามมี Return Type เด็ดขาด</b> (แม้แต่ <code class="inline">void</code> ก็ห้ามใส่!)
+            </div>
+
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="images/oop_diagram.svg" alt="แผนภาพ 4 เสาหลักของ Java OOP" style="max-width: 100%; border-radius: 12px;">
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 1 (Midterm): Class, Encapsulation, Static, Overloading & UML -->
+        <div class="card">
+            <span class="pill">Part 1 (Midterm) • บทที่ 1–5</span>
+            <h2>1. Class, Object, Encapsulation, Static &amp; Overloading</h2>
+            <p>พื้นฐานการสร้างคลาส การซ่อนข้อมูลด้วย <code class="inline">private</code> การเข้าถึงผ่าน Getter/Setter การใช้ <code class="inline">this</code> และความต่างของ <code class="inline">static</code> vs Object Method</p>
+
+            <div class="tab-group">
+                <div class="tabs">
+                    <button class="tab-btn active">1. Class, Constructor &amp; Encapsulation</button>
+                    <button class="tab-btn">2. Static &amp; Method Overloading</button>
+                    <button class="tab-btn">3. ตารางอ่านแผนภาพ UML</button>
+                </div>
+
+                <div class="tab-panel active">
+                    <p><b>Encapsulation (การห่อหุ้มข้อมูล):</b> ซ่อนตัวแปรด้วย <code class="inline">private</code> แล้วเปิดให้เข้าถึงผ่าน <code class="inline">get...()</code> และ <code class="inline">set...()</code> โดยใช้ <code class="inline">this</code> ชี้ตัวแปรของ Object ปัจจุบัน</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>Employee.java</span><button class="copy-btn">Copy</button></div>
+<pre>public class Employee {
+    // 1. Private Fields (ซ่อนข้อมูลไม่ให้คนนอกแก้ตรงๆ)
+    private String name;
+    private double salary;
+
+    // 2. Constructor (ชื่อเหมือนคลาส ห้ามมี void/return type)
+    public Employee(String name, double salary) {
+        this.name = name;     // this.name ชี้ไปที่ Field ของคลาส
+        this.salary = salary;
+    }
+
+    // 3. Getter &amp; Setter Methods (เปิดช่องให้ดึงและแก้ไขอย่างปลอดภัย)
+    public String getName() {
+        return name;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+
+    public void raiseSalary(double percent) {
+        if (percent > 0) {
+            this.salary += this.salary * (percent / 100.0);
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "พนักงาน: " + name + " | เงินเดือน: " + salary;
+    }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="tab-panel">
+                    <p><b>Static:</b> เป็นของส่วนรวมของคลาส เรียกผ่านชื่อคลาสได้เลยไม่ต้อง <code class="inline">new</code> (เช่น <code class="inline">Tax.calTax()</code>) | <b>Overloading:</b> ตั้งชื่อเมธอดซ้ำกันได้ในคลาสเดียว แต่ <b>Parameter ต้องต่างกัน</b> (จำนวนหรือชนิดตัวแปรไม่เหมือนเดิม ห้ามต่างแค่ Return Type!)</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>CalculatorHelper.java</span><button class="copy-btn">Copy</button></div>
+<pre>public class CalculatorHelper {
+    // ตัวแปร static ใช้ร่วมกันทั้งคลาส
+    public static final double VAT = 0.07;
+
+    // Static Method: เรียกผ่านชื่อคลาส CalculatorHelper.add(...) ได้เลย
+    public static int add(int a, int b) {
+        return a + b;
+    }
+
+    // Method Overloading: ชื่อ add เหมือนกัน แต่รับพารามิเตอร์ 3 ตัว
+    public static int add(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    // Method Overloading: ชื่อ add เหมือนกัน แต่รับชนิด double
+    public static double add(double a, double b) {
+        return a + b;
+    }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="tab-panel">
+                    <p><b>วิธีถอดรหัสกล่อง UML Class Diagram เป็นโค้ด Java:</b> (ถ้าเห็นชื่อตัวแปรหรือเมธอดมี <u>ขีดเส้นใต้</u> ให้ใส่คีย์เวิร์ด <code class="inline">static</code> เสมอ)</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>สัญลักษณ์ UML</th>
+                                <th>Modifier ใน Java</th>
+                                <th>ขอบเขตการมองเห็น (Visibility)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="inline">+</code></td>
+                                <td><code class="inline">public</code></td>
+                                <td>เปิดกว้าง ทุกคลาสและทุกแพ็กเกจเรียกใช้ได้หมด</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">-</code></td>
+                                <td><code class="inline">private</code></td>
+                                <td>หวงมาก มองเห็นและใช้ได้เฉพาะภายในคลาสตัวเองเท่านั้น</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">#</code></td>
+                                <td><code class="inline">protected</code></td>
+                                <td>ระดับครอบครัว คลาสลูก (Subclass) ดึงไปใช้ได้แม้คนละไฟล์</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">~</code> (หรือว่าง)</td>
+                                <td><code class="inline">(default)</code></td>
+                                <td>มองเห็นเฉพาะคลาสที่อยู่ใน Package เดียวกัน</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 2 (Final): Inheritance & Polymorphism -->
+        <div class="card">
+            <span class="pill">Part 2 (Final) • บทที่ 6</span>
+            <h2>2. การสืบทอด (Inheritance) และการพ้องรูป (Polymorphism)</h2>
+            <p><b>Inheritance (<code class="inline">extends</code>):</b> คลาสลูกได้รับคุณสมบัติและเมธอดทั้งหมดจากคลาสแม่ (ยกเว้น <code class="inline">private</code>) โดยใช้ <code class="inline">super(...)</code> เรียก Constructor ของแม่ในบรรทัดแรกสุดเสมอ<br>
+            <b>Polymorphism (พ้องรูป):</b> ตัวแปรชนิดแม่สามารถอ้างอิง Object ของลูกได้ (<code class="inline">แม่ = new ลูก();</code>) และเมื่อเรียกเมธอดที่ถูก <code class="inline">@Override</code> โปรแกรมจะวิ่งไปทำงานตามร่างจริงของลูกตัวนั้น (Dynamic Binding)</p>
+
+            <div class="code-window">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>PolymorphismZoo.java</span><button class="copy-btn">Copy</button></div>
+<pre>// คลาสแม่ (Superclass)
+class Animal {
+    protected String name; // protected ให้คลาสลูกเข้าถึงได้
+
+    public Animal(String name) {
+        this.name = name;
+    }
+
+    public void makeSound() {
+        System.out.println(name + " ส่งเสียงร้องทั่วไป");
+    }
+}
+
+// คลาสลูกที่ 1 (Subclass)
+class Dog extends Animal {
+    public Dog(String name) {
+        super(name); // เรียก Constructor ของแม่ (ต้องอยู่บรรทัดแรกสุด!)
+    }
+
+    @Override // เขียนทับเมธอดของแม่
+    public void makeSound() {
+        System.out.println(name + " เห่า: โฮ่ง โฮ่ง!");
+    }
+}
+
+// คลาสลูกที่ 2 (Subclass)
+class Cat extends Animal {
+    public Cat(String name) {
+        super(name);
+    }
+
+    @Override
+    public void makeSound() {
+        System.out.println(name + " ร้อง: เมี้ยว~");
+    }
+}
+
+// คลาสรันทดสอบ Array of Objects + Polymorphism
+public class PolymorphismZoo {
+    public static void main(String[] args) {
+        // สูตร Polymorphism: แม่ = new ลูก(); เก็บรวมในอาร์เรย์ของแม่ได้
+        Animal[] zoo = {
+            new Dog("โบ้"),
+            new Cat("มะลิ")
+        };
+
+        for (Animal a : zoo) {
+            a.makeSound(); // รันตามชนิด Object จริง (Dog เห่า / Cat ร้อง)
+        }
+    }
+}</pre>
+                <div class="code-explain">
+                    <b>ทริคจำแม่น:</b> <code class="inline">Animal a = new Dog("โบ้");</code> ทำได้เพราะหมาก็คือสัตว์ แต่ <code class="inline">Dog d = new Animal("...");</code> ทำไม่ได้ (Compile Error) เพราะสัตว์ทุกตัวไม่ใช่หมา
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 3 (Final): Abstract Class & Interface -->
+        <div class="card">
+            <span class="pill">Part 3 (Final) • บทที่ 7–8</span>
+            <h2>3. คลาสนามธรรม (Abstract Class) และอินเทอร์เฟซ (Interface)</h2>
+            <p>ทั้ง <code class="inline">abstract class</code> และ <code class="inline">interface</code> <b>ห้ามใช้คำสั่ง <code class="inline">new</code> สร้าง Object โดยตรง</b> เพราะเป็นเพียงโครงร่างให้คลาสลูกนำไปเติมไส้ในให้สมบูรณ์</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>จุดเปรียบเทียบ</th>
+                        <th>Abstract Class</th>
+                        <th>Interface</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Keyword ที่ใช้</b></td>
+                        <td><code class="inline">abstract class</code> / คลาสลูกใช้ <code class="inline">extends</code></td>
+                        <td><code class="inline">interface</code> / คลาสลูกใช้ <code class="inline">implements</code></td>
+                    </tr>
+                    <tr>
+                        <td><b>จำนวนที่รับได้</b></td>
+                        <td>สืบทอดแม่ได้เพียง <b>1 คลาสเท่านั้น</b></td>
+                        <td>ทำสัญญา <code class="inline">implements</code> ได้ <b>หลาย Interface พร้อมกัน</b></td>
+                    </tr>
+                    <tr>
+                        <td><b>เมธอดข้างใน</b></td>
+                        <td>มีทั้งเมธอดปกติ (มี <code class="inline">{}</code>) และ <code class="inline">abstract</code> เมธอด</td>
+                        <td>ทุกเมธอดเป็น <code class="inline">public abstract</code> อัตโนมัติ (ไม่มีไส้ใน)</td>
+                    </tr>
+                    <tr>
+                        <td><b>ตัวแปรข้างใน</b></td>
+                        <td>ประกาศตัวแปรทั่วไปได้ตามปกติ และมี Constructor ได้</td>
+                        <td>ทุกตัวแปรเป็น <code class="inline">public static final</code> (ค่าคงที่) และไม่มี Constructor</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="code-window">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>UniversitySystem.java — ตัวอย่าง Abstract + Interface</span><button class="copy-btn">Copy</button></div>
+<pre>// Interface เปรียบเสมือนสัญญาจ้าง (ต้องใส่ public เมื่อนำไปเขียนทับ)
+interface Evaluatable {
+    String getResult();
+}
+
+// Abstract Class: โครงร่างนักศึกษา (สร้าง Object โดยตรงไม่ได้)
+abstract class Student implements Evaluatable {
+    protected String name;
+    protected int score;
+
+    public Student(String name, int score) {
+        this.name = name;
+        this.score = score;
+    }
+
+    // Abstract Method: บังคับให้คลาสลูกไปเขียนเกณฑ์ผ่านเอง
+    public abstract boolean isPassed();
+}
+
+// ป.ตรี: เกณฑ์ผ่าน > 70
+class Undergrad extends Student {
+    public Undergrad(String name, int score) { super(name, score); }
+
+    @Override
+    public boolean isPassed() { return score > 70; }
+
+    @Override
+    public String getResult() {
+        return name + " (ป.ตรี): " + (isPassed() ? "ผ่าน" : "ไม่ผ่าน");
+    }
+}
+
+// ป.โท: เกณฑ์ผ่าน > 80
+class Graduate extends Student {
+    public Graduate(String name, int score) { super(name, score); }
+
+    @Override
+    public boolean isPassed() { return score > 80; }
+
+    @Override
+    public String getResult() {
+        return name + " (ป.โท): " + (isPassed() ? "ผ่าน" : "ไม่ผ่าน");
+    }
+}
+
+public class UniversitySystem {
+    public static void main(String[] args) {
+        Student[] list = {
+            new Undergrad("Pakin", 75),
+            new Graduate("Famiel", 75)
+        };
+        for (Student s : list) {
+            System.out.println(s.getResult()); // ป.ตรี ผ่าน, ป.โท ไม่ผ่าน
+        }
+    }
+}</pre>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 4 (Final): GUI & Event Handling + Layout Managers -->
+        <div class="card">
+            <span class="pill">Part 4 (Final) • บทที่ 9–10</span>
+            <h2>4. การพัฒนาส่วนต่อประสานกราฟิก (Java Swing GUI &amp; Event)</h2>
+            <p>การสร้างหน้าต่างโปรแกรมใน Java ใช้ 3 แพ็กเกจหลักคือ <code class="inline">javax.swing.*</code> (คอมโพเนนต์ขึ้นต้นด้วย J เช่น <code class="inline">JFrame, JPanel, JButton, JLabel, JTextField</code>), <code class="inline">java.awt.*</code> (Layout &amp; สี/ฟอนต์), และ <code class="inline">java.awt.event.*</code> (<code class="inline">ActionListener</code>)</p>
+
+            <div class="tab-group">
+                <div class="tabs">
+                    <button class="tab-btn active">1. โค้ด GUI + กดปุ่มคำนวณได้จริง</button>
+                    <button class="tab-btn">2. สรุป Layout Managers ทั้ง 4 แบบ</button>
+                    <button class="tab-btn">3. เช็กลิสต์ 4 จุดห้ามลืมใน GUI</button>
+                </div>
+
+                <div class="tab-panel active">
+                    <p>ตัวอย่างโปรแกรมหน้าต่างบวกเลขครบวงจร ใช้ <code class="inline">BorderLayout</code> ผสม <code class="inline">GridLayout</code> และ <code class="inline">FlowLayout</code> พร้อมดัก Event การกดปุ่มด้วย <code class="inline">ActionListener</code>:</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>SimpleCalculatorGUI.java</span><button class="copy-btn">Copy</button></div>
+<pre>import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+// 1. Implement ActionListener เพื่อให้คลาสรับรู้การกดปุ่มได้
+public class SimpleCalculatorGUI extends JFrame implements ActionListener {
+    private JTextField txtNum1, txtNum2;
+    private JButton btnAdd, btnClear;
+    private JLabel lblResult;
+
+    public SimpleCalculatorGUI() {
+        setTitle("โปรแกรมบวกเลข GUI (PakinDevX)");
+        setSize(400, 220);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout(10, 10)); // แบ่งพื้นที่ 5 โซน
+
+        // โซนตรงกลาง (CENTER): ใช้ JPanel + GridLayout แบ่งช่องกรอกเลข
+        JPanel pCenter = new JPanel(new GridLayout(2, 2, 8, 8));
+        pCenter.add(new JLabel("  ตัวเลขที่ 1:"));
+        txtNum1 = new JTextField();
+        pCenter.add(txtNum1);
+
+        pCenter.add(new JLabel("  ตัวเลขที่ 2:"));
+        txtNum2 = new JTextField();
+        pCenter.add(txtNum2);
+
+        // โซนด้านล่าง (SOUTH): ใช้ JPanel + FlowLayout วางปุ่มเรียงแนวนอน
+        JPanel pSouth = new JPanel(new FlowLayout());
+        btnAdd = new JButton("คำนวณผลบวก");
+        btnClear = new JButton("ล้างค่า");
+
+        // 2. ลงทะเบียน Listener ให้ปุ่ม (ลืมบรรทัดนี้ปุ่มจะกดไม่ติด!)
+        btnAdd.addActionListener(this);
+        btnClear.addActionListener(this);
+
+        pSouth.add(btnAdd);
+        pSouth.add(btnClear);
+
+        // โซนด้านบน (NORTH): ป้ายแสดงผลลัพธ์
+        lblResult = new JLabel("ผลลัพธ์: รอการคำนวณ", SwingConstants.CENTER);
+        lblResult.setFont(new Font("Tahoma", Font.BOLD, 16));
+
+        // นำทุกส่วนใส่ลงใน JFrame
+        add(lblResult, BorderLayout.NORTH);
+        add(pCenter, BorderLayout.CENTER);
+        add(pSouth, BorderLayout.SOUTH);
+
+        setVisible(true); // สั่งเปิดหน้าต่างให้มองเห็น
+    }
+
+    // 3. เมธอดทำงานอัตโนมัติเมื่อมีการคลิกปุ่ม
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == btnAdd) {
+            try {
+                // ดึงข้อความจาก JTextField แล้วแปลงเป็นตัวเลข
+                double n1 = Double.parseDouble(txtNum1.getText());
+                double n2 = Double.parseDouble(txtNum2.getText());
+                lblResult.setText("ผลลัพธ์: " + (n1 + n2));
+            } catch (NumberFormatException ex) {
+                lblResult.setText("กรุณากรอกเฉพาะตัวเลข!");
+            }
+        } else if (e.getSource() == btnClear) {
+            txtNum1.setText("");
+            txtNum2.setText("");
+            lblResult.setText("ผลลัพธ์: รอการคำนวณ");
+        }
+    }
+
+    public static void main(String[] args) {
+        new SimpleCalculatorGUI();
+    }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="tab-panel">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Layout Manager</th>
+                                <th>ลักษณะการจัดวาง</th>
+                                <th>การยืดหดและหมายเหตุ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="inline">FlowLayout</code></td>
+                                <td>วางเรียงต่อกันจากซ้ายไปขวา เต็มบรรทัดแล้วปัดลงบรรทัดใหม่</td>
+                                <td>ขนาดปุ่มเท่าเดิมไม่ยืดตามจอ (เป็นค่า Default ของ <code class="inline">JPanel</code>)</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">BorderLayout</code></td>
+                                <td>แบ่งจอเป็น 5 โซน: <code class="inline">NORTH, SOUTH, EAST, WEST, CENTER</code></td>
+                                <td><code class="inline">CENTER</code> ขยายกินพื้นที่ที่เหลือทั้งหมด (ค่า Default ของ <code class="inline">JFrame</code>)</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">GridLayout(r, c)</code></td>
+                                <td>แบ่งพื้นที่เป็นตารางสี่เหลี่ยมระบุจำนวนแถว (r) และคอลัมน์ (c)</td>
+                                <td>ทุกช่องขยายขนาดเท่ากันเป๊ะ เหมาะสำหรับทำปุ่มเครื่องคิดเลข</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">BoxLayout</code></td>
+                                <td>วางเรียงซ้อนกันเป็นแถวเดียวแนวตั้ง (<code class="inline">Y_AXIS</code>) หรือแนวนอน (<code class="inline">X_AXIS</code>)</td>
+                                <td>นิยมใช้คู่กับ <code class="inline">Box</code> container เพื่อจัดเรียงเป็นคอลัมน์</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">setLayout(null)</code></td>
+                                <td>วางอิสระตามพิกัดแกน X, Y ด้วยคำสั่ง <code class="inline">setBounds(x, y, w, h)</code></td>
+                                <td>ถ้าลืมสั่ง <code class="inline">setBounds</code> ขนาดจะเป็น 0 ทำให้มองไม่เห็นปุ่ม</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tab-panel">
+                    <div class="callout callout-warn">
+                        <strong>⚠️ 4 จุดเช็กลิสต์ก่อนรัน GUI (ถ้าลืมหน้าต่างจะพังหรือนิ่งสนิท):</strong><br>
+                        1. <b>ลืม <code class="inline">add(...)</code>:</b> สร้าง <code class="inline">JButton</code> แล้วแต่ลืม <code class="inline">add(btn)</code> ใส่ Frame/Panel → ปุ่มไม่ขึ้นบนจอ<br>
+                        2. <b>ลืม <code class="inline">addActionListener(this)</code>:</b> เขียน <code class="inline">actionPerformed</code> ไว้แล้วแต่กดปุ่มแล้วเงียบกริบ<br>
+                        3. <b>ลืม <code class="inline">setVisible(true)</code>:</b> โปรแกรมรันผ่านแต่หน้าต่างไม่โผล่ขึ้นมาให้เห็น<br>
+                        4. <b>แปลงค่าจาก <code class="inline">JTextField</code>:</b> ค่าที่ได้จาก <code class="inline">.getText()</code> เป็น <code class="inline">String</code> เสมอ ต้องแปลงด้วย <code class="inline">Integer.parseInt()</code> หรือ <code class="inline">Double.parseDouble()</code> ก่อนนำไปบวกลบ
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <b>Pakin Mentonsai</b> — สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยนเรศวร</p>
+        <p>พัฒนาด้วย HTML5, CSS3, JavaScript &amp; XML | อีเมล: <a href="mailto:pakindevx@gmail.com">pakindevx@gmail.com</a></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+```[cite: 57, 63]
+
+ก๊อปปี้โค้ดด้านบนนี้ไปวางทับไฟล์ **`java_oop.html`** ได้เลยครับ (อย่าลืมเปลี่ยนชื่อลิงก์เมนูในหน้าอื่นๆ จาก `2. Java OOP 4 เสาหลัก` เป็น `2. Java OOP & GUI` ด้วยถ้าต้องการให้ชื่อเมนูตรงกันทุกหน้าครับ)[cite: 57, 60]

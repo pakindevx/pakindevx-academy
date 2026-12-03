@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทริค กฎเหล็ก &amp; ข้อควรระวัง Java | PakinDevX Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">&lt;<span>PakinDevX</span> /&gt;</a>
+            <nav>
+                <a href="index.html">หน้าแรก</a>
+                <a href="about.html">ผู้จัดทำ</a>
+                <a href="java_intro.html">1. Java พื้นฐานครบจบ</a>
+                <a href="java_oop.html">2. Java OOP &amp; GUI</a>
+                <a href="java_types.html">3. ตัวแปร &amp; โครงสร้างข้อมูล</a>
+                <a href="java_tricks.html" class="active">ทริค &amp; ข้อควรระวัง</a>
+                <a href="html_basics.html">4. HTML5 ครบทุกแท็ก</a>
+                <a href="html_media.html">5. ตาราง ฟอร์ม &amp; สื่อ</a>
+                <a href="playground.html">6. ทดลองเขียนโค้ด</a>
+                <a href="xml_lessons.html">7. ข้อมูล XML ครบจบ</a>
+                <a href="contact.html">ติดต่อ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ส่วนนำ -->
+        <div class="card">
+            <span class="pill">Cheat Sheet • Rules, Precedence &amp; Bug Traps</span>
+            <h2>รวมกฎเหล็ก เงื่อนไขสัญลักษณ์ ลำดับการทำงาน และข้อควรระวังใน Java</h2>
+            <p>สรุปจุดที่มักสับสนบ่อยในการเขียนโปรแกรมภาษา Java ทั้ง <b>ลำดับว่าอะไรทำก่อน-หลัง</b>, <b>เงื่อนไขการใช้สัญลักษณ์และคีย์เวิร์ด</b>, <b>กับดัก Error ยอดฮิต</b> และ <b>ทริคจำสั้นๆ</b> ไว้เปิดเช็กได้ทันที</p>
+        </div>
+
+        <!-- หมวดที่ 1: อะไรทำก่อน - อะไรทำหลัง (Order of Execution) -->
+        <div class="card">
+            <h2>1. อะไรทำก่อน — อะไรทำหลัง (ลำดับการทำงาน)</h2>
+            <p>เมื่อใน 1 บรรทัดมีหลายสัญลักษณ์หรือหลายคำสั่งซ้อนกัน Java จะประมวลผลตามลำดับศักดิ์ต่อไปนี้:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ลำดับ</th>
+                        <th>กลุ่มคำสั่ง / สัญลักษณ์</th>
+                        <th>รายละเอียดและทิศทางการทำ</th>
+                        <th>ตัวอย่างชวนงง</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>1 (ทำก่อนสุด)</b></td>
+                        <td>วงเล็บ &amp; การเข้าถึงสมาชิก</td>
+                        <td><code class="inline">( )</code> , <code class="inline">[ ]</code> , <code class="inline">.</code> (จุดเรียกเมธอด)</td>
+                        <td>ทำในวงเล็บในสุดก่อนเสมอ</td>
+                    </tr>
+                    <tr>
+                        <td><b>2</b></td>
+                        <td>เพิ่ม/ลดค่า &amp; กลับเครื่องหมาย</td>
+                        <td><code class="inline">++</code> , <code class="inline">--</code> , <code class="inline">!</code> (NOT) , <code class="inline">(type)</code> Casting</td>
+                        <td><code class="inline">++a</code> เพิ่มก่อนใช้ / <code class="inline">a++</code> ใช้ก่อนเพิ่ม</td>
+                    </tr>
+                    <tr>
+                        <td><b>3</b></td>
+                        <td>คูณ / หาร / หารเอาเศษ</td>
+                        <td><code class="inline">*</code> , <code class="inline">/</code> , <code class="inline">%</code> (ศักดิ์เท่ากัน ทำ<b>ซ้ายไปขวา</b>)</td>
+                        <td><code class="inline">10 / 3 * 2</code> → <code class="inline">3 * 2 = 6</code></td>
+                    </tr>
+                    <tr>
+                        <td><b>4</b></td>
+                        <td>บวก / ลบ / เชื่อมข้อความ</td>
+                        <td><code class="inline">+</code> , <code class="inline">-</code> (ศักดิ์เท่ากัน ทำ<b>ซ้ายไปขวา</b>)</td>
+                        <td><code class="inline">"A" + 1 + 2</code> → <code class="inline">"A12"</code> (ต่อข้อความจากซ้าย)</td>
+                    </tr>
+                    <tr>
+                        <td><b>5</b></td>
+                        <td>ตัวเปรียบเทียบ (Relational)</td>
+                        <td><code class="inline">&lt;</code> , <code class="inline">&lt;=</code> , <code class="inline">&gt;</code> , <code class="inline">&gt;=</code> ทำก่อน <code class="inline">==</code> , <code class="inline">!=</code></td>
+                        <td>ได้ผลลัพธ์เป็น <code class="inline">true</code> หรือ <code class="inline">false</code></td>
+                    </tr>
+                    <tr>
+                        <td><b>6</b></td>
+                        <td>ตรรกศาสตร์ (Logical)</td>
+                        <td>ทำ <code class="inline">!</code> ก่อน → ตามด้วย <code class="inline">&amp;&amp;</code> (AND) → ปิดท้ายด้วย <code class="inline">||</code> (OR)</td>
+                        <td><code class="inline">true || false &amp;&amp; false</code> → ทำ <code class="inline">&amp;&amp;</code> ก่อน ได้ <code class="inline">true</code></td>
+                    </tr>
+                    <tr>
+                        <td><b>7 (ทำหลังสุด)</b></td>
+                        <td>การกำหนดค่า (Assignment)</td>
+                        <td><code class="inline">=</code> , <code class="inline">+=</code> , <code class="inline">-=</code> , <code class="inline">*=</code> , <code class="inline">/=</code> (ทำ<b>ขวาไปซ้าย</b>)</td>
+                        <td>คำนวณฝั่งขวาให้เสร็จทั้งหมดก่อนยัดลงตัวแปรฝั่งซ้าย</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <strong>🔄 ลำดับการทำงานใน OOP (2 เฟสเมื่อเรียกเมธอด):</strong><br>
+                1. <b>ตอน Compile (ตรวจสิทธิ์):</b> ดูตัวแปรฝั่งซ้าย (<code class="inline">Animal a</code>) ว่าในคลาสแม่มีชื่อเมธอดนั้นประกาศไว้หรือไม่ ถ้าไม่มีจะ Error ทันที<br>
+                2. <b>ตอน Run (ทำงานจริง):</b> ดูตัวที่ <code class="inline">new</code> ฝั่งขวา (<code class="inline">new Dog()</code>) ถ้าลูกมี <code class="inline">@Override</code> จะวิ่งไปรันโค้ดของลูกเสมอ
+            </div>
+        </div>
+
+        <!-- หมวดที่ 2: เงื่อนไขของสัญลักษณ์และกฎโครงสร้าง -->
+        <div class="card">
+            <h2>2. เงื่อนไขของสัญลักษณ์และกฎโครงสร้างโค้ด</h2>
+            <p>สลับดูเงื่อนไขการใช้สัญลักษณ์แต่ละหมวดเพื่อป้องกันการเขียนผิดไวยากรณ์ (Syntax Error):</p>
+
+            <div class="tab-group">
+                <div class="tabs">
+                    <button class="tab-btn active">1. กฎ extends vs implements</button>
+                    <button class="tab-btn">2. สัญลักษณ์ UML &amp; Modifiers</button>
+                    <button class="tab-btn">3. Overload vs Override</button>
+                </div>
+
+                <div class="tab-panel active">
+                    <p><b>ตารางเช็กความถูกต้องของการสืบทอดและอินเทอร์เฟซ:</b></p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ฝั่งซ้าย (ตัวสร้าง)</th>
+                                <th>คีย์เวิร์ดเชื่อม</th>
+                                <th>ฝั่งขวา (ตัวต้นแบบ)</th>
+                                <th>สถานะ &amp; เงื่อนไข</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="inline">class</code></td>
+                                <td><code class="inline">extends</code></td>
+                                <td><code class="inline">class</code> (ได้แค่ 1 ตัว)</td>
+                                <td>✅ <b>ถูกต้อง</b> (สืบทอดแม่ได้คนเดียว ยกเว้น <code class="inline">final class</code> ห้ามสืบทอด)</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">class</code></td>
+                                <td><code class="inline">implements</code></td>
+                                <td><code class="inline">interface</code> (หลายตัวคั่นด้วย <code class="inline">,</code>)</td>
+                                <td>✅ <b>ถูกต้อง</b> (ต้องใส่ <code class="inline">public</code> และเขียนไส้ในให้ครบทุกเมธอด)</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">interface</code></td>
+                                <td><code class="inline">extends</code></td>
+                                <td><code class="inline">interface</code></td>
+                                <td>✅ <b>ถูกต้อง</b> (Interface ขยายขอบเขตกันเองใช้ <code class="inline">extends</code>)</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">class</code></td>
+                                <td><code class="inline">extends</code></td>
+                                <td><code class="inline">interface</code></td>
+                                <td>❌ <b>Error!</b> คลาสกับ Interface ต้องใช้ <code class="inline">implements</code> เท่านั้น</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">interface</code></td>
+                                <td><code class="inline">implements</code></td>
+                                <td><code class="inline">interface</code></td>
+                                <td>❌ <b>Error!</b> Interface เขียนไส้ในไม่ได้ ห้ามใช้ <code class="inline">implements</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tab-panel">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>สัญลักษณ์</th>
+                                <th>ความหมายใน Java</th>
+                                <th>เงื่อนไขการใช้งาน</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="inline">+</code> (ใน UML)</td>
+                                <td><code class="inline">public</code></td>
+                                <td>เข้าถึงได้จากทุกคลาสและทุกแพ็กเกจ</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">-</code> (ใน UML)</td>
+                                <td><code class="inline">private</code></td>
+                                <td>ใช้ได้เฉพาะภายในคลาสตัวเองเท่านั้น</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">#</code> (ใน UML)</td>
+                                <td><code class="inline">protected</code></td>
+                                <td>ใช้ได้ในคลาสตัวเอง แพ็กเกจเดียวกัน และคลาสลูก (Subclass)</td>
+                            </tr>
+                            <tr>
+                                <td><u>ขีดเส้นใต้</u> (ใน UML)</td>
+                                <td><code class="inline">static</code></td>
+                                <td>เป็นของส่วนรวม เรียกผ่านชื่อคลาสได้เลยไม่ต้อง <code class="inline">new</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">==</code> vs <code class="inline">.equals()</code></td>
+                                <td>การเปรียบเทียบค่า</td>
+                                <td>ตัวเลข/<code class="inline">char</code>/<code class="inline">boolean</code> ใช้ <code class="inline">==</code> | ข้อความ <code class="inline">String</code>/Object <b>ต้องใช้ <code class="inline">.equals()</code></b></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">' '</code> vs <code class="inline">" "</code></td>
+                                <td>เครื่องหมายคำพูด</td>
+                                <td>ขีดเดียว <code class="inline">'A'</code> สำหรับ <code class="inline">char</code> เท่านั้น | ฟันหนูคู่ <code class="inline">"A"</code> สำหรับ <code class="inline">String</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tab-panel">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>หัวข้อเปรียบเทียบ</th>
+                                <th>Overloading (เมธอดชื่อซ้ำ)</th>
+                                <th>Override (เขียนทับเมธอดแม่)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>ตำแหน่งที่เกิด</b></td>
+                                <td>อยู่ภายใน <b>Class เดียวกัน</b></td>
+                                <td>เกิดข้ามคลาสระหว่าง <b>คลาสแม่ → คลาสลูก</b> (<code class="inline">extends</code>)</td>
+                            </tr>
+                            <tr>
+                                <td><b>ชื่อเมธอด</b></td>
+                                <td>ต้องเหมือนกันเป๊ะ</td>
+                                <td>ต้องเหมือนกันเป๊ะ</td>
+                            </tr>
+                            <tr>
+                                <td><b>Parameter (วงเล็บ)</b></td>
+                                <td><b>ต้องต่างกัน</b> (จำนวนไม่เท่า หรือชนิดข้อมูลไม่เหมือน)</td>
+                                <td><b>ต้องเหมือนกันทุกประการ</b> (ทั้งจำนวนและชนิด)</td>
+                            </tr>
+                            <tr>
+                                <td><b>Return Type</b></td>
+                                <td>จะเหมือนหรือต่างก็ได้ (แต่ห้ามต่างแค่ Return Type อย่างเดียว!)</td>
+                                <td>ต้องเหมือนเดิม (หรือเป็นคลาสลูกของตัวเดิม)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- หมวดที่ 3: สิ่งที่ต้องระวัง (Bug Traps ยอดฮิต) -->
+        <div class="card">
+            <h2>3. สิ่งที่ต้องระวัง (รวมกับดัก Error ที่พลาดกันบ่อยที่สุด)</h2>
+            <p>เช็กลิสต์จุดตายที่มักทำให้โค้ด Compile ไม่ผ่าน หรือรันแล้วได้ผลลัพธ์ผิดเพี้ยน:</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>⚠️ 1. ใส่ <code class="inline">;</code> หลัง <code class="inline">if</code> และลืม <code class="inline">break;</code></h3>
+                    <p>• ห้ามใส่ <code class="inline">;</code> ปิดท้าย <code class="inline">if (x &gt; 5);</code> เด็ดขาด เพราะจะทำให้คำสั่งบรรทัดถัดไปทำงานเสมอไม่ว่าเงื่อนไขจะเป็นจริงหรือเท็จ<br>
+                    • ใน <code class="inline">switch-case</code> ถ้าลืม <code class="inline">break;</code> โปรแกรมจะไหลลงไปทำ <code class="inline">case</code> ข้างล่างต่อทั้งหมด</p>
+                </div>
+
+                <div class="card">
+                    <h3>⚠️ 2. Constructor ใส่ <code class="inline">void</code> &amp; ลืม <code class="inline">this.</code></h3>
+                    <p>• Constructor <b>ห้ามมี Return Type แม้แต่ <code class="inline">void</code></b> ถ้าใส่จะกลายเป็นเมธอดธรรมดาทันที<br>
+                    • ถ้าพารามิเตอร์ชื่อซ้ำกับ Field ต้องเขียน <code class="inline">this.name = name;</code> (ถ้าเขียน <code class="inline">name = name;</code> ค่าจะไม่ถูกเซฟลง Object)</p>
+                </div>
+
+                <div class="card">
+                    <h3>⚠️ 3. จำสลับ <code class="inline">.length</code> กับ <code class="inline">.length()</code></h3>
+                    <p>• <b>Array</b> ใช้ <code class="inline">arr.length</code> (ไม่มีวงเล็บ)<br>
+                    • <b>String</b> ใช้ <code class="inline">str.length()</code> (มีวงเล็บ)<br>
+                    • <b>ArrayList</b> ใช้ <code class="inline">list.size()</code> (มีวงเล็บ)</p>
+                </div>
+
+                <div class="card">
+                    <h3>⚠️ 4. <code class="inline">static</code> คุยกับ Non-Static ตรงๆ ไม่ได้</h3>
+                    <p>• ในเมธอด <code class="inline">main</code> (ซึ่งเป็น <code class="inline">static</code>) จะเรียกตัวแปรหรือเมธอดที่ไม่มี <code class="inline">static</code> ในคลาสเดียวกันตรงๆ ไม่ได้ ต้องสั่ง <code class="inline">new</code> สร้าง Object ขึ้นมาก่อนเสมอ</p>
+                </div>
+
+                <div class="card">
+                    <h3>⚠️ 5. เผลอ <code class="inline">new</code> ตัวที่มีแต่โครง</h3>
+                    <p>• คลาสที่เป็น <code class="inline">abstract class</code> และ <code class="inline">interface</code> ห้ามสั่ง <code class="inline">new</code> สร้าง Object เด็ดขาด<br>
+                    • การสร้าง <code class="inline">Animal[] a = new Animal[3];</code> เป็นแค่การจองกล่องเปล่า 3 ช่อง ต้อง <code class="inline">a[0] = new Dog();</code> ก่อนเรียกใช้ ไม่งั้นติด <code class="inline">NullPointerException</code></p>
+                </div>
+
+                <div class="card">
+                    <h3>⚠️ 6. ปุ่ม GUI กดไม่ติด / หน้าต่างไม่ขึ้น</h3>
+                    <p>• ลืม <code class="inline">btn.addActionListener(this);</code> → ปุ่มกดแล้วนิ่งสนิท<br>
+                    • ลืม <code class="inline">add(btn);</code> → ปุ่มไม่ขึ้นบนจอ<br>
+                    • ลืม <code class="inline">setVisible(true);</code> → หน้าต่างไม่โผล่ขึ้นมา</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- หมวดที่ 4: ทริคควรจำก่อนเขียนโค้ด -->
+        <div class="card">
+            <h2>4. ทริคควรจำ &amp; ตัวอย่างโค้ดแก้จุดพลาด</h2>
+            <div class="callout">
+                <strong>💡 สูตรจำสั้นๆ ไว้ใช้ตลอดการเขียน Java:</strong><br>
+                • <b>เรียกแม่:</b> <code class="inline">super(...)</code> ต้องอยู่ <b>บรรทัดแรกสุด</b> ของ Constructor ลูกเท่านั้น<br>
+                • <b>แปลงชนิดข้อมูล:</b> หารเลขจำนวนเต็ม เช่น <code class="inline">5 / 2</code> จะได้ <code class="inline">2</code> (ทศนิยมหาย) ถ้าอยากได้ <code class="inline">2.5</code> ต้องเขียน <code class="inline">(double) 5 / 2</code> หรือ <code class="inline">5.0 / 2</code><br>
+                • <b>รับข้อความต่อจากรับตัวเลข:</b> ถ้าใช้ <code class="inline">sc.nextInt()</code> แล้วตามด้วย <code class="inline">sc.nextLine()</code> ให้คั่นด้วย <code class="inline">sc.nextLine();</code> เปล่าๆ 1 ครั้งเพื่อเคลียร์ปุ่ม Enter ที่ค้างอยู่<br>
+                • <b>ทศนิยมและเลขยาว:</b> ค่า <code class="inline">float</code> ต้องลงท้ายด้วย <code class="inline">f</code> (<code class="inline">3.14f</code>) และค่า <code class="inline">long</code> ที่เกิน 2 พันล้านต้องลงท้ายด้วย <code class="inline">L</code> (<code class="inline">5000000000L</code>)
+            </div>
+
+            <div class="code-window">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>CommonTricksDemo.java — รวมตัวอย่างทริคป้องกันบั๊ก</span><button class="copy-btn">Copy</button></div>
+<pre>import java.util.Scanner;
+
+public class CommonTricksDemo {
+    public static void main(String[] args) {
+        // ทริคที่ 1: ระวังลำดับการเชื่อม String กับการบวกเลข
+        System.out.println("ผลลัพธ์ A: " + 10 + 20);      // ได้ "ผลลัพธ์ A: 1020"
+        System.out.println("ผลลัพธ์ B: " + (10 + 20));    // ได้ "ผลลัพธ์ B: 30" (ใส่วงเล็บให้บวกก่อน)
+
+        // ทริคที่ 2: การหารเอาทศนิยม
+        int a = 7, b = 2;
+        System.out.println("หารแบบ int: " + (a / b));             // ได้ 3
+        System.out.println("หารแบบ double: " + ((double) a / b)); // ได้ 3.5
+
+        // ทริคที่ 3: เปรียบเทียบ String อย่างปลอดภัย (เอาค่าคงที่ขึ้นหน้ากัน null)
+        String input = null;
+        if ("ADMIN".equals(input)) { // ไม่พัง ไม่ติด NullPointerException!
+            System.out.println("ยินดีต้อนรับแอดมิน");
+        } else {
+            System.out.println("ไม่ใช่แอดมิน (เช็กอย่างปลอดภัย)");
+        }
+
+        // ทริคที่ 4: เคลียร์ Enter ค้างเมื่อใช้ nextInt() ก่อน nextLine()
+        Scanner sc = new Scanner(System.in);
+        System.out.print("กรอกรหัสนิสิต: ");
+        int id = sc.nextInt();
+        sc.nextLine(); // เคลียร์ Enter ที่ค้างใน Buffer
+
+        System.out.print("กรอกชื่อ-นามสกุล: ");
+        String fullName = sc.nextLine(); // รับข้อความได้ครบไม่โดนข้าม!
+        System.out.println("บันทึกข้อมูล: " + id + " - " + fullName);
+        sc.close();
+    }
+}</pre>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <b>Pakin Mentonsai</b> — สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยนเรศวร</p>
+        <p>พัฒนาด้วย HTML5, CSS3, JavaScript &amp; XML | อีเมล: <a href="mailto:pakindevx@gmail.com">pakindevx@gmail.com</a></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

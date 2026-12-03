@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 5: ตาราง ฟอร์ม &amp; สื่อมัลติมีเดียครบจบ | PakinDevX Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">&lt;<span>PakinDevX</span> /&gt;</a>
+            <nav>
+                <a href="index.html">หน้าแรก</a>
+                <a href="about.html">ผู้จัดทำ</a>
+                <a href="java_intro.html">1. Java พื้นฐานครบจบ</a>
+                <a href="java_oop.html">2. Java OOP &amp; GUI</a>
+                <a href="java_types.html">3. ตัวแปร &amp; โครงสร้างข้อมูล</a>
+                <a href="java_tricks.html">ทริค &amp; ข้อควรระวัง</a>
+                <a href="html_basics.html">4. HTML5 ครบทุกแท็ก</a>
+                <a href="html_media.html" class="active">5. ตาราง ฟอร์ม &amp; สื่อ</a>
+                <a href="playground.html">6. ทดลองเขียนโค้ด</a>
+                <a href="xml_lessons.html">7. ข้อมูล XML ครบจบ</a>
+                <a href="contact.html">ติดต่อ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- บทนำ -->
+        <div class="card">
+            <span class="pill">Chapter 05 • HTML5 Tables, Forms &amp; Multimedia</span>
+            <h2>เจาะลึก ตาราง (Tables), ฟอร์มรับข้อมูล (Forms) และสื่อมัลติมีเดีย</h2>
+            <p>รวมเนื้อหาสำคัญสำหรับการแสดงผลข้อมูลเป็นตาราง การสร้างแบบฟอร์มโต้ตอบกับผู้ใช้ และการฝังเสียง วิดีโอ หรือแผนที่ลงบนหน้าเว็บตามมาตรฐาน HTML5</p>
+        </div>
+
+        <!-- ส่วนที่ 1: เจาะลึกตาราง (Tables) และการผสานเซลล์ -->
+        <div class="card">
+            <h2>1. การสร้างตาราง (Tables) และการผสานเซลล์ (colspan / rowspan)</h2>
+            <p>ตารางใน HTML5 สร้างทีละ <b>แถวแนวนอน (<code class="inline">&lt;tr&gt;</code>)</b> จากบนลงล่าง แล้วแบ่งช่องย่อยข้างในด้วย <code class="inline">&lt;th&gt;</code> (ช่องหัวข้อ ตัวหนาจัดกึ่งกลาง) หรือ <code class="inline">&lt;td&gt;</code> (ช่องข้อมูลทั่วไป)</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>แท็ก / แอตทริบิวต์</th>
+                        <th>หน้าที่การทำงาน</th>
+                        <th>ทริคการจำและข้อควรระวัง</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code class="inline">&lt;thead&gt;</code>, <code class="inline">&lt;tbody&gt;</code>, <code class="inline">&lt;tfoot&gt;</code></td>
+                        <td>แบ่งสัดส่วนหัวตาราง เนื้อหา และสรุปท้ายตาราง</td>
+                        <td>ช่วยให้ตกแต่ง CSS แยกส่วนได้ง่าย และเวลาสั่งพิมพ์หน้าเว็บหัวตารางจะตามไปทุกหน้า</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;tr&gt;</code> (Table Row)</td>
+                        <td>สร้างแถวแนวนอน 1 แถว</td>
+                        <td>ทุกช่องข้อมูลต้องอยู่ภายใน <code class="inline">&lt;tr&gt;</code> เสมอ</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">&lt;th&gt;</code> / <code class="inline">&lt;td&gt;</code></td>
+                        <td><code class="inline">&lt;th&gt;</code> = ช่องหัวตาราง | <code class="inline">&lt;td&gt;</code> = ช่องข้อมูล</td>
+                        <td>จำนวนช่องในแต่ละแถวต้องเท่ากัน (หากมีการรวมช่องต้องหักลบจำนวนช่องที่โดนยุบออก)</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">colspan="n"</code></td>
+                        <td>ผสานเซลล์แนวนอน (รวม <b>n คอลัมน์</b> เข้าด้วยกัน)</td>
+                        <td><b>Col = Column:</b> ยุบช่องทางขวาในแถวเดียวกัน (ต้องลบ <code class="inline">&lt;td&gt;</code> ในแถวนั้นออก n-1 ช่อง)</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">rowspan="n"</code></td>
+                        <td>ผสานเซลล์แนวตั้ง (รวม <b>n แถว</b> เข้าด้วยกัน)</td>
+                        <td><b>Row = แถว:</b> ยุบช่องลงไปในแถวถัดๆ ไป (ต้องลบ <code class="inline">&lt;td&gt;</code> ในแถวล่างออก)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="code-window">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>table_merge.html — ตัวอย่างตารางผสานเซลล์ครบทั้ง colspan และ rowspan</span><button class="copy-btn">Copy</button></div>
+<pre>&lt;table border="1"&gt;
+    &lt;caption&gt;ตารางเรียนรายวิชาเทคโนโลยีสารสนเทศ&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;วัน&lt;/th&gt;
+            &lt;th&gt;09:00 - 11:00&lt;/th&gt;
+            &lt;th&gt;11:00 - 12:00&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;จันทร์&lt;/td&gt;
+            &lt;!-- colspan="2" รวม 2 คอลัมน์เข้าด้วยกัน แถวนี้จึงเหลือแค่ 2 แท็ก td --&gt;
+            &lt;td colspan="2"&gt;254175 Object-Oriented Programming (เรียนยาว 3 ชม.)&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;!-- rowspan="2" ลากยาวลงไปกินพื้นที่ของแถวถัดไป --&gt;
+            &lt;td rowspan="2"&gt;อังคาร&lt;/td&gt;
+            &lt;td&gt;HTML5 &amp; CSS3&lt;/td&gt;
+            &lt;td&gt;พักกลางวัน&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;!-- แถวนี้ไม่ต้องใส่ช่อง "วัน" แล้ว เพราะโดน rowspan จากแถวบนกินพื้นที่ไปแล้ว --&gt;
+            &lt;td&gt;XML &amp; Data Structure&lt;/td&gt;
+            &lt;td&gt;Lab Practice&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 2: เจาะลึกฟอร์มรับข้อมูล (Forms) -->
+        <div class="card">
+            <h2>2. ฟอร์มรับข้อมูล (<code class="inline">&lt;form&gt;</code>) และ Input Types ใน HTML5</h2>
+            <p>ฟอร์มคือหัวใจของการรับข้อมูลจากผู้ใช้งาน (เช่น หน้าล็อกอิน, สมัครสมาชิก, แบบสอบถาม) โดยมีหลักการทำงานสำคัญดังนี้:</p>
+
+            <div class="callout">
+                <strong>🔑 3 กฎเหล็กของการสร้าง Form:</strong><br>
+                1. <b><code class="inline">method="GET"</code> vs <code class="inline">method="POST"</code>:</b> <code class="inline">GET</code> จะส่งข้อมูลต่อท้าย URL (เห็นค่าบนแถบ Address Bar เหมาะกับช่องค้นหา) ส่วน <code class="inline">POST</code> จะซ่อนข้อมูลไว้ใน Body (ปลอดภัย เหมาะกับรหัสผ่านและอัปโหลดไฟล์)<br>
+                2. <b>ห้ามลืมแอตทริบิวต์ <code class="inline">name="..."</code>:</b> ช่องกรอกข้อมูลที่ไม่มี <code class="inline">name</code> จะไม่ถูกส่งค่าไปยังระบบหลังบ้าน<br>
+                3. <b>จับคู่ <code class="inline">&lt;label for="x"&gt;</code> กับ <code class="inline">id="x"</code>:</b> ช่วยให้ผู้ใช้คลิกที่ข้อความป้ายชื่อแล้วเคอร์เซอร์กระโดดเข้าไปในช่องกรอกทันที
+            </div>
+
+            <div class="tab-group">
+                <div class="tabs">
+                    <button class="tab-btn active">1. ชนิดของ &lt;input&gt; ยอดฮิต</button>
+                    <button class="tab-btn">2. โค้ดฟอร์มสมัครสมาชิกฉบับสมบูรณ์</button>
+                </div>
+
+                <div class="tab-panel active">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>โค้ด Input Type</th>
+                                <th>ลักษณะช่องรับข้อมูล</th>
+                                <th>แอตทริบิวต์เสริมที่นิยมใช้คู่กัน</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="inline">type="text"</code></td>
+                                <td>กล่องข้อความบรรทัดเดียวทั่วไป</td>
+                                <td><code class="inline">placeholder="คำใบ้"</code>, <code class="inline">required</code>, <code class="inline">maxlength="50"</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">type="password"</code></td>
+                                <td>ช่องรหัสผ่าน (ซ่อนตัวอักษรเป็นจุดทึบ)</td>
+                                <td><code class="inline">minlength="8"</code>, <code class="inline">required</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">type="email"</code> / <code class="inline">type="url"</code></td>
+                                <td>ช่องอีเมล / ลิงก์เว็บ (เช็กรูปแบบอัตโนมัติ)</td>
+                                <td>แจ้งเตือนทันทีหากพิมพ์ไม่มีเครื่องหมาย <code class="inline">@</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">type="number"</code></td>
+                                <td>ช่องกรอกตัวเลขพร้อมปุ่มกดขึ้น-ลง</td>
+                                <td><code class="inline">min="1"</code>, <code class="inline">max="100"</code>, <code class="inline">step="5"</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">type="date"</code> / <code class="inline">type="color"</code></td>
+                                <td>ปฏิทินเลือกวันเดือนปี / จานสี</td>
+                                <td>แสดงหน้าต่างเลือกวันที่และรหัสสี Hex ให้ในตัว</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">type="radio"</code></td>
+                                <td>ปุ่มวงกลม <b>เลือกได้เพียง 1 ข้อ</b></td>
+                                <td>ตัวเลือกกลุ่มเดียวกัน <b>ต้องตั้ง <code class="inline">name</code> ให้เหมือนกันเป๊ะ</b></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">type="checkbox"</code></td>
+                                <td>กล่องสี่เหลี่ยม <b>เลือกได้หลายข้อพร้อมกัน</b></td>
+                                <td>ใส่ <code class="inline">checked</code> หากต้องการให้ติ๊กเลือกไว้ล่วงหน้า</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">type="file"</code></td>
+                                <td>ปุ่มเลือกไฟล์อัปโหลดจากเครื่อง</td>
+                                <td><code class="inline">accept="image/*"</code> (บังคับรับเฉพาะไฟล์รูปภาพ)</td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline">&lt;textarea&gt;</code> &amp; <code class="inline">&lt;select&gt;</code></td>
+                                <td>กล่องข้อความหลายบรรทัด &amp; เมนู Dropdown</td>
+                                <td><code class="inline">&lt;textarea rows="4" cols="40"&gt;</code> / <code class="inline">&lt;select&gt;&lt;option&gt;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tab-panel">
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>register_form.html</span><button class="copy-btn">Copy</button></div>
+<pre>&lt;form action="save_user.php" method="POST"&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;ข้อมูลส่วนตัวนักศึกษา&lt;/legend&gt;
+
+        &lt;label for="fullname"&gt;ชื่อ-นามสกุล:&lt;/label&gt;
+        &lt;input type="text" id="fullname" name="fullname" placeholder="เช่น ภคิณ เหม็นต้นสาย" required&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label for="email"&gt;อีเมล:&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" placeholder="example@nu.ac.th" required&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label for="age"&gt;อายุ:&lt;/label&gt;
+        &lt;input type="number" id="age" name="age" min="15" max="60" value="20"&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;p&gt;ชั้นปีที่ศึกษา (Radio - เลือกได้ 1 ข้อ):&lt;/p&gt;
+        &lt;input type="radio" id="y1" name="year" value="1" checked&gt; &lt;label for="y1"&gt;ปี 1&lt;/label&gt;
+        &lt;input type="radio" id="y2" name="year" value="2"&gt; &lt;label for="y2"&gt;ปี 2&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;p&gt;ภาษาที่ถนัด (Checkbox - เลือกได้หลายข้อ):&lt;/p&gt;
+        &lt;input type="checkbox" id="c1" name="lang" value="java"&gt; &lt;label for="c1"&gt;Java&lt;/label&gt;
+        &lt;input type="checkbox" id="c2" name="lang" value="html"&gt; &lt;label for="c2"&gt;HTML5&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label for="major"&gt;สาขาวิชา:&lt;/label&gt;
+        &lt;select id="major" name="major"&gt;
+            &lt;option value="IT"&gt;เทคโนโลยีสารสนเทศ (IT)&lt;/option&gt;
+            &lt;option value="CS"&gt;วิทยาการคอมพิวเตอร์ (CS)&lt;/option&gt;
+        &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label for="bio"&gt;แนะนำตัวสั้นๆ:&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id="bio" name="bio" rows="3" cols="40" placeholder="พิมพ์ข้อความที่นี่..."&gt;&lt;/textarea&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;button type="submit"&gt;บันทึกข้อมูล&lt;/button&gt;
+        &lt;button type="reset"&gt;ล้างค่าทั้งหมด&lt;/button&gt;
+    &lt;/fieldset&gt;
+&lt;/form&gt;</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 3: สื่อมัลติมีเดีย (Audio, Video & Iframe) -->
+        <div class="card">
+            <h2>3. สื่อมัลติมีเดีย (<code class="inline">&lt;audio&gt;</code>, <code class="inline">&lt;video&gt;</code> และ <code class="inline">&lt;iframe&gt;</code>)</h2>
+            <p>HTML5 รองรับการเล่นไฟล์เสียงและวิดีโอได้โดยตรงผ่านแท็กมาตรฐาน พร้อมตัวเลือกควบคุมการเล่นครบครัน:</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>🔊 1. แท็กเสียง (<code class="inline">&lt;audio&gt;</code>)</h3>
+                    <p>รองรับไฟล์ <code class="inline">.mp3</code>, <code class="inline">.wav</code>, <code class="inline">.ogg</code> <b>ต้องใส่แอตทริบิวต์ <code class="inline">controls</code></b> เสมอ ไม่เช่นนั้นแถบเครื่องเล่นจะไม่ปรากฏบนหน้าจอ</p>
+                </div>
+                <div class="card">
+                    <h3>🎬 2. แท็กวิดีโอ (<code class="inline">&lt;video&gt;</code>)</h3>
+                    <p>รองรับไฟล์ <code class="inline">.mp4</code>, <code class="inline">.webm</code> สามารถใส่ <code class="inline">poster="ปก.jpg"</code> เพื่อตั้งภาพหน้าปกก่อนกดเล่น และหากใช้ <code class="inline">autoplay</code> เบราว์เซอร์ยุคใหม่บังคับให้ใส่ <code class="inline">muted</code> คู่กันเสมอ</p>
+                </div>
+            </div>
+
+            <div class="code-window">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>multimedia_demo.html — เสียง วิดีโอ และฝัง YouTube/Maps</span><button class="copy-btn">Copy</button></div>
+<pre>&lt;!-- 1. การแทรกไฟล์เสียง --&gt;
+&lt;audio controls loop&gt;
+    &lt;source src="media/bgm.mp3" type="audio/mpeg"&gt;
+    เบราว์เซอร์ของคุณไม่รองรับการเล่นไฟล์เสียง
+&lt;/audio&gt;
+
+&lt;!-- 2. การแทรกไฟล์วิดีโอ --&gt;
+&lt;video width="640" height="360" controls poster="images/thumbnail.jpg"&gt;
+    &lt;source src="media/promo_video.mp4" type="video/mp4"&gt;
+    เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+&lt;/video&gt;
+
+&lt;!-- 3. การฝังสื่อภายนอก (YouTube หรือ Google Maps) ด้วย &lt;iframe&gt; --&gt;
+&lt;iframe 
+    width="560" 
+    height="315" 
+    src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+    title="YouTube video player" 
+    frameborder="0" 
+    allowfullscreen&gt;
+&lt;/iframe&gt;</pre>
+                <div class="code-explain">
+                    <b>คำอธิบาย:</b> การใช้แท็ก <code class="inline">&lt;source&gt;</code> ซ้อนข้างใน <code class="inline">&lt;audio&gt;</code> และ <code class="inline">&lt;video&gt;</code> ช่วยให้เราใส่ไฟล์สำรองหลายนามสกุลได้ หากเบราว์เซอร์เปิดไฟล์แรกไม่ได้ จะสลับไปเล่นไฟล์สำรองให้อัตโนมัติ
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <b>Pakin Mentonsai</b> — สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยนเรศวร</p>
+        <p>พัฒนาด้วย HTML5, CSS3, JavaScript &amp; XML | อีเมล: <a href="mailto:pakindevx@gmail.com">pakindevx@gmail.com</a></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

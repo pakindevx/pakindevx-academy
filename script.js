@@ -1,0 +1,203 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Smooth Page Transition Veil
+    const veil = document.createElement('div');
+    veil.id = 'page-veil';
+    document.body.prepend(veil);
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            document.body.classList.add('page-loaded');
+        });
+    });
+
+    // Staggered smooth reveal for cards
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+        card.classList.add('reveal-item');
+        setTimeout(() => {
+            card.classList.add('is-visible');
+        }, 90 + index * 80);
+    });
+
+    // Intercept internal navigation for smooth transition
+    document.querySelectorAll('a[href]').forEach(link => {
+        const href = link.getAttribute('href');
+        if (
+            href &&
+            !href.startsWith('#') &&
+            !href.startsWith('mailto:') &&
+            !href.startsWith('http') &&
+            link.target !== '_blank'
+        ) {
+            link.addEventListener('click', (e) => {
+                const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+                if (href === currentFile) {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+                e.preventDefault();
+                document.body.classList.remove('page-loaded');
+                document.body.classList.add('page-leaving');
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 320);
+            });
+        }
+    });
+
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+            document.body.classList.remove('page-leaving');
+            document.body.classList.add('page-loaded');
+        }
+    });
+
+    // 2. Top Reading Progress Bar
+    const progress = document.createElement('div');
+    progress.id = 'scroll-progress';
+    document.body.appendChild(progress);
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progress.style.width = pct + '%';
+    });
+
+    // 3. Subtle Spotlight Hover on Cards
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+
+    // 4. Toast Notification
+    const toast = document.createElement('div');
+    toast.id = 'toast';
+    document.body.appendChild(toast);
+    let toastTimer;
+
+    window.showToast = function(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    };
+
+    // 5. Copy Code Button
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const codeBlock = btn.closest('.code-window').querySelector('pre');
+            navigator.clipboard.writeText(codeBlock.innerText);
+            const oldText = btn.textContent;
+            btn.textContent = 'Copied ✓';
+            btn.style.color = '#34d399';
+            btn.style.borderColor = '#34d399';
+            showToast('คัดลอกโค้ดลงคลิปบอร์ดเรียบร้อยแล้ว');
+            setTimeout(() => {
+                btn.textContent = oldText;
+                btn.style.color = '';
+                btn.style.borderColor = '';
+            }, 1600);
+        });
+    });
+
+    // 6. Interactive Tabs
+    document.querySelectorAll('.tab-group').forEach(group => {
+        const buttons = group.querySelectorAll('.tab-btn');
+        const panels = group.querySelectorAll('.tab-panel');
+        buttons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                panels.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                panels[idx].classList.add('active');
+            });
+        });
+    });
+
+    // 7. Smooth Accordion
+    document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const item = header.parentElement;
+            item.classList.toggle('open');
+        });
+    });
+});
+/* =========================================================
+   PAKINDEVX SIDE GIMMICKS CONTROLLER
+   ========================================================= */
+(function() {
+    if (document.getElementById('dev-side-hud')) return;
+
+    // 1. แสง Spotlight ตามเมาส์
+    const glow = document.createElement('div');
+    glow.id = 'dev-cursor-glow';
+    document.body.appendChild(glow);
+
+    document.addEventListener('mousemove', function(e) {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+    });
+
+    // 2. กิมมิคด้านซ้าย (Floating Code Tags)
+    const leftSide = document.createElement('div');
+    leftSide.className = 'dev-side-left';
+    leftSide.innerHTML = `
+        <div class="dev-side-line"></div>
+        <div class="dev-float-tag">&lt;JavaOOP /&gt;</div>
+        <div class="dev-float-tag">public static void</div>
+        <div class="dev-float-tag">&lt;!DOCTYPE html&gt;</div>
+        <div class="dev-float-tag">&lt;?xml version="1.0"?&gt;</div>
+        <div class="dev-side-line"></div>
+    `;
+    document.body.appendChild(leftSide);
+
+    // 3. กิมมิคด้านขวา (HUD Status + Scroll Progress + Quick Jump)
+    const rightSide = document.createElement('div');
+    rightSide.className = 'dev-side-right';
+    rightSide.id = 'dev-side-hud';
+    rightSide.innerHTML = `
+        <div class="dev-hud-card">
+            <div class="hud-title"><span class="hud-dot"></span> DEV STATUS</div>
+            <div class="hud-row"><span>TIME</span><span id="hud-clock">--:--</span></div>
+            <div class="hud-row"><span>READ</span><span id="hud-scroll-pct">0%</span></div>
+            <div class="hud-bar-bg"><div class="hud-bar-fill" id="hud-scroll-bar"></div></div>
+            <a href="playground.html" class="hud-quick-btn">⚡ Code Studio</a>
+            <button type="button" class="hud-quick-btn" id="hud-btn-top">↑ ขึ้นบนสุด</button>
+        </div>
+    `;
+    document.body.appendChild(rightSide);
+
+    // อัปเดตเวลาเรียลไทม์
+    function updateClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const el = document.getElementById('hud-clock');
+        if (el) el.textContent = hh + ':' + mm;
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+
+    // อัปเดตแถบเปอร์เซ็นต์การเลื่อนอ่านหน้าเว็บ
+    window.addEventListener('scroll', function() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 100;
+        const pctEl = document.getElementById('hud-scroll-pct');
+        const barEl = document.getElementById('hud-scroll-bar');
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (barEl) barEl.style.width = pct + '%';
+    });
+
+    // ปุ่มเลื่อนขึ้นบนสุด
+    document.getElementById('hud-btn-top').addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+})();

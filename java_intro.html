@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 1: Java พื้นฐานครบจบ | PakinDevX Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">&lt;<span>PakinDevX</span> /&gt;</a>
+            <nav>
+                <a href="index.html">หน้าแรก</a>
+                <a href="about.html">ผู้จัดทำ</a>
+                <a href="java_intro.html" class="active">1. Java พื้นฐานครบจบ</a>
+                <a href="java_oop.html">2. Java OOP 4 เสาหลัก</a>
+                <a href="java_types.html">3. ตัวแปร &amp; โครงสร้างข้อมูล</a>
+                <a href="html_basics.html">4. HTML5 ครบทุกแท็ก</a>
+                <a href="html_media.html">5. ตาราง ฟอร์ม &amp; สื่อ</a>
+                <a href="playground.html">6. ทดลองเขียนโค้ด</a>
+                <a href="xml_lessons.html">7. ข้อมูล XML ครบจบ</a>
+                <a href="contact.html">ติดต่อ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ส่วนที่ 1: โครงสร้างเริ่มต้น ตัวแปร และการรับค่า -->
+        <div class="card">
+            <span class="pill">Chapter 01 • Complete Java Fundamentals</span>
+            <h2>1. โครงสร้างเริ่มต้น ตัวแปร และการรับค่า (Scanner)</h2>
+            <p>ภาษา Java ทุกคำสั่งต้องเขียนอยู่ภายใน <code class="inline">class</code> และเริ่มทำงานที่เมธอด <code class="inline">main</code> เสมอ โดยชื่อคลาส <code class="inline">public class</code> ต้องตรงกับชื่อไฟล์เป๊ะ</p>
+            
+            <div class="callout">
+                <strong>💡 จำง่ายๆ:</strong> <code class="inline">System.out.println()</code> ใช้แสดงผลข้อความบนหน้าจอ ส่วน <code class="inline">Scanner</code> ใช้รับค่าที่ผู้ใช้พิมพ์เข้ามาทางคีย์บอร์ด
+            </div>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span>JavaBasicsStart.java</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+<pre>import java.util.Scanner; // นำเข้าคลาส Scanner สำหรับรับค่าจากคีย์บอร์ด
+
+public class JavaBasicsStart {
+    public static void main(String[] args) {
+        // 1. การแสดงผลข้อความ
+        System.out.println("เริ่มต้นเขียน Java พื้นฐาน");
+
+        // 2. การประกาศตัวแปรชนิดต่างๆ
+        String name = "Pakin";
+        int age = 20;
+        double gpa = 3.45;
+        char grade = 'A';
+        boolean isStudent = true;
+
+        System.out.println("ชื่อ: " + name + " | เกรดเฉลี่ย: " + gpa);
+
+        // 3. การรับค่าจากคีย์บอร์ด
+        Scanner sc = new Scanner(System.in);
+        System.out.print("กรอกตัวเลขที่ต้องการ: ");
+        int number = sc.nextInt();
+        System.out.println("คุณกรอกเลข: " + number);
+        sc.close();
+    }
+}</pre>
+                <div class="code-explain">
+                    <b>คำอธิบาย:</b> <code class="inline">int</code> เก็บจำนวนเต็ม | <code class="inline">double</code> เก็บทศนิยม | <code class="inline">String</code> เก็บข้อความ (ใช้ฟันหนูคู่ <code class="inline">" "</code>) | <code class="inline">char</code> เก็บตัวอักษรเดียว (ใช้ขีดเดียว <code class="inline">' '</code>)
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 2: เงื่อนไข if - else -->
+        <div class="card">
+            <h2>2. คำสั่งเงื่อนไขตัดสินใจ (if / else if / else)</h2>
+            <p>ใช้ให้โปรแกรมเลือกทำงานตามเงื่อนไขที่เป็นจริง (<code class="inline">true</code>) ไล่ตรวจสอบจากบนลงล่าง</p>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span>IfElseDemo.java</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+<pre>public class IfElseDemo {
+    public static void main(String[] args) {
+        int score = 78;
+
+        if (score >= 80) {
+            System.out.println("เกรด A");
+        } else if (score >= 70) {
+            System.out.println("เกรด B");
+        } else if (score >= 60) {
+            System.out.println("เกรด C");
+        } else if (score >= 50) {
+            System.out.println("เกรด D");
+        } else {
+            System.out.println("เกรด F");
+        }
+    }
+}</pre>
+                <div class="code-explain">
+                    <b>คำอธิบาย:</b> เมื่อเงื่อนไขใดเป็นจริง โปรแกรมจะทำคำสั่งในปีกกานั้นแล้วข้าม <code class="inline">else if / else</code> ที่เหลือทันที
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 3: การวนซ้ำ for, while, do-while -->
+        <div class="card">
+            <h2>3. การวนซ้ำครบทั้ง 3 รูปแบบ (for, while, do-while)</h2>
+            <p>เลือกใช้ลูปให้เหมาะกับลักษณะงาน คลิกสลับดูโค้ดแต่ละแบบได้เลย:</p>
+
+            <div class="tab-group">
+                <div class="tabs">
+                    <button class="tab-btn active">1. for loop</button>
+                    <button class="tab-btn">2. while loop</button>
+                    <button class="tab-btn">3. do-while loop</button>
+                </div>
+
+                <div class="tab-panel active">
+                    <p><b>for loop:</b> เหมาะกับงานที่<b>รู้จำนวนรอบที่แน่นอน</b> (มีค่าเริ่มต้น; เงื่อนไข; การเพิ่ม/ลดค่า ครบในบรรทัดเดียว)</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>ForLoopDemo.java</span><button class="copy-btn">Copy</button></div>
+<pre>public class ForLoopDemo {
+    public static void main(String[] args) {
+        // วนลูปตั้งแต่ i = 1 จนถึง i &lt;= 5
+        for (int i = 1; i &lt;= 5; i++) {
+            System.out.println("รอบที่ " + i);
+        }
+    }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="tab-panel">
+                    <p><b>while loop:</b> เช็กเงื่อนไข<b>ก่อนทำ</b>เสมอ (ถ้าเงื่อนไขเป็นเท็จตั้งแต่แรก จะไม่ทำงานเลยแม้แต่รอบเดียว)</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>WhileLoopDemo.java</span><button class="copy-btn">Copy</button></div>
+<pre>public class WhileLoopDemo {
+    public static void main(String[] args) {
+        int count = 3;
+        while (count > 0) {
+            System.out.println("นับถอยหลัง: " + count);
+            count--; // ลดค่าทีละ 1 เพื่อไม่ให้เกิด Infinite Loop
+        }
+    }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="tab-panel">
+                    <p><b>do-while loop:</b> ลงมือ<b>ทำก่อนอย่างน้อย 1 รอบ</b> แล้วค่อยเช็กเงื่อนไขทีหลัง (อย่าลืมใส่ <code class="inline">;</code> ปิดท้าย <code class="inline">while(...);</code>)</p>
+                    <div class="code-window">
+                        <div class="code-header"><div class="dots"><span></span><span></span><span></span></div><span>DoWhileDemo.java</span><button class="copy-btn">Copy</button></div>
+<pre>public class DoWhileDemo {
+    public static void main(String[] args) {
+        int num = 10;
+        do {
+            System.out.println("ทำงานรอบแรกเสมอ (num = " + num + ")");
+            num++;
+        } while (num &lt; 5); // เงื่อนไขเป็นเท็จ แต่ข้างบนทำงานไปแล้ว 1 รอบ
+    }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 4: Array -->
+        <div class="card">
+            <h2>4. อาร์เรย์ (Array) — เก็บข้อมูลหลายค่าในตัวแปรเดียว</h2>
+            <p>อาร์เรย์ใช้เก็บข้อมูลชนิดเดียวกันหลายๆ ตัว โดยตำแหน่งช่องข้อมูล (<b>Index</b>) จะเริ่มต้นที่ <b>0</b> เสมอ</p>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span>ArrayDemo.java</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+<pre>public class ArrayDemo {
+    public static void main(String[] args) {
+        // แบบที่ 1: กำหนดค่าเริ่มต้นทันที
+        String[] subjects = {"Java", "HTML", "CSS", "XML"};
+
+        // แบบที่ 2: จองขนาดไว้ก่อน แล้วค่อยใส่ค่าทีหลัง (Index เริ่มที่ 0)
+        int[] scores = new int[3];
+        scores[0] = 85;
+        scores[1] = 90;
+        scores[2] = 78;
+
+        // วนลูปอ่านค่าด้วย for ปกติ
+        for (int i = 0; i &lt; subjects.length; i++) {
+            System.out.println("วิชาที่ " + (i + 1) + ": " + subjects[i]);
+        }
+
+        // วนลูปอ่านค่าแบบสั้น (Enhanced for-each)
+        int sum = 0;
+        for (int s : scores) {
+            sum += s;
+        }
+        System.out.println("คะแนนรวมทั้งหมด: " + sum);
+    }
+}</pre>
+                <div class="code-explain">
+                    <b>คำอธิบาย:</b> <code class="inline">subjects.length</code> ใช้เช็กจำนวนสมาชิกทั้งหมดใน Array และ <code class="inline">for (int s : scores)</code> คือการดึงค่าทีละตัวออกมาใส่ตัวแปร <code class="inline">s</code> อัตโนมัติ
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนที่ 5: Method -->
+        <div class="card">
+            <h2>5. เมธอด (Method) — แยกโค้ดเป็นฟังก์ชันย่อย</h2>
+            <p>ช่วยให้โค้ดเป็นระเบียบ เรียกใช้ซ้ำได้โดยไม่ต้องเขียนโค้ดเดิมซ้ำๆ แบ่งเป็นแบบ <b>ไม่คืนค่า (<code class="inline">void</code>)</b> และ <b>คืนค่า (<code class="inline">return</code>)</b></p>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span>MethodDemo.java</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+<pre>public class MethodDemo {
+    public static void main(String[] args) {
+        // 1. เรียกใช้ Method แบบไม่คืนค่า
+        sayHello("Pakin");
+
+        // 2. เรียกใช้ Method แบบคืนค่า (เอาผลลัพธ์มาเก็บในตัวแปรต่อได้)
+        int total = addNumbers(15, 25);
+        System.out.println("ผลบวกคือ: " + total);
+
+        // 3. เรียกใช้ Method ที่รับ Array เข้าไปคำนวณ
+        int[] myNums = {10, 20, 30, 40};
+        System.out.println("ค่าเฉลี่ยคือ: " + calculateAverage(myNums));
+    }
+
+    // Method แบบ void (ทำงานแล้วจบ ไม่ส่งค่ากลับ)
+    public static void sayHello(String name) {
+        System.out.println("สวัสดีคุณ " + name + " ยินดีต้อนรับสู่ Java!");
+    }
+
+    // Method แบบมี return (ต้องระบุชนิดข้อมูลที่ส่งกลับ เช่น int)
+    public static int addNumbers(int a, int b) {
+        return a + b;
+    }
+
+    // Method รับ Array และคืนค่าเป็น double
+    public static double calculateAverage(int[] arr) {
+        int sum = 0;
+        for (int n : arr) {
+            sum += n;
+        }
+        return (double) sum / arr.length; // แปลงเป็น double เพื่อไม่ให้ทศนิยมหาย
+    }
+}</pre>
+                <div class="code-explain">
+                    <b>คำอธิบาย:</b> ถ้าเมธอดมี <code class="inline">return</code> ชนิดข้อมูลหน้าชื่อเมธอดต้องตรงกับค่าที่ส่งกลับ (เช่น <code class="inline">int</code> หรือ <code class="inline">double</code>) ส่วนถ้าไม่มีการส่งค่ากลับให้ใส่ <code class="inline">void</code>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <b>Pakin Mentonsai</b> — สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยนเรศวร</p>
+        <p>พัฒนาด้วย HTML5, CSS3, JavaScript &amp; XML | อีเมล: <a href="mailto:pakindevx@gmail.com">pakindevx@gmail.com</a></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+```[cite: 58, 62, 63]
+
+กดปุ่ม **Copy** มุมขวาบนของกล่องโค้ดนี้ แล้วนำไป `Ctrl + A` → `Ctrl + V` ทับไฟล์ `java_intro.html` ใน VS Code ได้เลยครับ

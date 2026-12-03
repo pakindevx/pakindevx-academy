@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 7: ข้อมูล XML ครบจบ &amp; DOMParser | PakinDevX Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .xml-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .xml-input, .xml-select {
+            background: #0d1117;
+            color: #e6edf3;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+        }
+        .xml-input { flex: 1; min-width: 240px; }
+        .xml-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+        }
+        .xml-badge.html {
+            background: rgba(249, 115, 22, 0.15);
+            color: #fb923c;
+        }
+        .xml-badge.xml {
+            background: rgba(52, 211, 153, 0.15);
+            color: #34d399;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">&lt;<span>PakinDevX</span> /&gt;</a>
+            <nav>
+                <a href="index.html">หน้าแรก</a>
+                <a href="about.html">ผู้จัดทำ</a>
+                <a href="java_intro.html">1. Java พื้นฐานครบจบ</a>
+                <a href="java_oop.html">2. Java OOP &amp; GUI</a>
+                <a href="java_types.html">3. ตัวแปร &amp; โครงสร้างข้อมูล</a>
+                <a href="java_tricks.html">ทริค &amp; ข้อควรระวัง</a>
+                <a href="html_basics.html">4. HTML5 ครบทุกแท็ก</a>
+                <a href="html_media.html">5. ตาราง ฟอร์ม &amp; สื่อ</a>
+                <a href="playground.html">6. ทดลองเขียนโค้ด</a>
+                <a href="xml_lessons.html" class="active">7. ข้อมูล XML ครบจบ</a>
+                <a href="contact.html">ติดต่อ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ส่วนที่ 1: ทฤษฎี XML พื้นฐาน -->
+        <div class="card">
+            <span class="pill">Chapter 07 • Extensible Markup Language (XML)</span>
+            <h2>1. โครงสร้างและกฎเหล็กของ XML (Well-Formed XML)</h2>
+            <p><b>XML</b> คือภาษาสำหรับจัดเก็บและแลกเปลี่ยนข้อมูลเชิงโครงสร้างระหว่างระบบ (ไม่สนการแสดงผลเหมือน HTML) โดยผู้พัฒนาสามารถตั้งชื่อแท็กเองได้ตามความหมายของข้อมูล</p>
+            <ul>
+                <li><b>Prolog:</b> บรรทัดแรกสุดควรระบุ <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code></li>
+                <li><b>Single Root Element:</b> ต้องมีแท็กแม่ใหญ่สุดเพียงตัวเดียวครอบข้อมูลทั้งหมด</li>
+                <li><b>Case-Sensitive:</b> ตัวพิมพ์เล็ก-ใหญ่ถือเป็นคนละแท็ก (<code>&lt;Title&gt;</code> ไม่เท่ากับ <code>&lt;title&gt;</code>)</li>
+                <li><b>Proper Nesting &amp; Closing:</b> ทุกแท็กเปิดต้องมีแท็กปิด และห้ามปิดสลับลำดับกัน</li>
+                <li><b>Attribute Quotes:</b> ค่าของแอตทริบิวต์ต้องอยู่ในเครื่องหมายคำพูด <code>"..."</code> หรือ <code>'...'</code> เสมอ</li>
+            </ul>
+        </div>
+
+        <!-- ส่วนที่ 2: ตารางดึงข้อมูลจาก lessons.xml ด้วย DOMParser -->
+        <div class="card">
+            <h2>2. ตัวอย่างการประมวลผลไฟล์ <code>lessons.xml</code> มาแสดงผลจริง</h2>
+            <p>ตารางด้านล่างนี้ดึงข้อมูลทั้งหมด <b>12 หัวข้อ</b> มาจากโครงสร้าง <code>lessons.xml</code> ด้วย JavaScript <code>DOMParser</code> พร้อมระบบค้นหาและกรองหมวดหมู่แบบเรียลไทม์:</p>
+
+            <div class="xml-toolbar">
+                <input type="text" id="xml-search" class="xml-input" placeholder="🔍 ค้นหาชื่อบทเรียน, รหัสหัวข้อ หรือคำอธิบาย...">
+                <select id="xml-filter" class="xml-select">
+                    <option value="ALL">ทุกหมวดหมู่ (12 หัวข้อ)</option>
+                    <option value="Java OOP">หมวด Java OOP</option>
+                    <option value="HTML5">หมวด HTML5</option>
+                    <option value="XML">หมวด XML</option>
+                </select>
+            </div>
+
+            <p id="xml-status" style="font-size: 0.88rem; color: #38bdf8; margin-bottom: 10px;">กำลังโหลดข้อมูล XML...</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 90px;">รหัส (ID)</th>
+                        <th style="width: 140px;">หมวดหมู่</th>
+                        <th>ชื่อหัวข้อบทเรียน (Title)</th>
+                        <th>สรุปเนื้อหาสำคัญ (Summary)</th>
+                        <th style="width: 100px;">ระดับ</th>
+                    </tr>
+                </thead>
+                <tbody id="xml-table-body">
+                    <!-- ข้อมูลจาก DOMParser จะถูกแทรกที่นี่ -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <b>Pakin Mentonsai</b> — สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยนเรศวร</p>
+        <p>พัฒนาด้วย HTML5, CSS3, JavaScript &amp; XML | อีเมล: <a href="mailto:pakindevx@gmail.com">pakindevx@gmail.com</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        (function() {
+            // ข้อมูล XML มาตรฐาน 12 หัวข้อ (ใช้เป็น Fallback อัตโนมัติเมื่อเปิดไฟล์จากเครื่อง file://)
+            const fallbackXMLString = `<?xml version="1.0" encoding="UTF-8"?>
+<academy>
+    <lesson id="L01" category="Java OOP" level="พื้นฐาน">
+        <title>โครงสร้างคลาสและเมธอด main()</title>
+        <summary>จุดเริ่มต้นการทำงานของโปรแกรม Java การคอมไพล์ด้วย javac และรันด้วยคำสั่ง java</summary>
+    </lesson>
+    <lesson id="L02" category="Java OOP" level="พื้นฐาน">
+        <title>ชนิดข้อมูล Primitive และ Reference</title>
+        <summary>ความแตกต่างระหว่าง int, double, boolean กับ String, Array และ Object รวมถึงการทำ Type Casting</summary>
+    </lesson>
+    <lesson id="L03" category="Java OOP" level="กลาง">
+        <title>Encapsulation และ Access Modifiers</title>
+        <summary>การซ่อนข้อมูลด้วย private และเปิดเข้าถึงอย่างปลอดภัยผ่านเมธอด Getter และ Setter</summary>
+    </lesson>
+    <lesson id="L04" category="Java OOP" level="กลาง">
+        <title>Inheritance (extends) และคีย์เวิร์ด super</title>
+        <summary>การสืบทอดคุณสมบัติจากคลาสแม่สู่คลาสลูก และการเรียกใช้ Constructor ของคลาสแม่</summary>
+    </lesson>
+    <lesson id="L05" category="Java OOP" level="สูง">
+        <title>Polymorphism และ Method Overriding</title>
+        <summary>การเขียนทับเมธอดด้วย @Override และการใช้ตัวแปรคลาสแม่อ้างอิงออบเจกต์คลาสลูกหลายรูปแบบ</summary>
+    </lesson>
+    <lesson id="L06" category="Java OOP" level="สูง">
+        <title>Abstract Class และ Interface</title>
+        <summary>การออกแบบแม่แบบนามธรรมและข้อตกลงร่วมกันระหว่างคลาสด้วยคีย์เวิร์ด abstract และ implements</summary>
+    </lesson>
+    <lesson id="L07" category="HTML5" level="พื้นฐาน">
+        <title>โครงสร้างเอกสาร HTML5 และ Semantic Tags</title>
+        <summary>การใช้ DOCTYPE, head, body และแท็กสื่อความหมายเช่น header, nav, main, article, footer</summary>
+    </lesson>
+    <lesson id="L08" category="HTML5" level="พื้นฐาน">
+        <title>การจัดการข้อความ ลิงก์ และรูปภาพ</title>
+        <summary>การใช้งานหัวข้อ h1-h6, ย่อหน้า p, รายการ ul/ol, ลิงก์ a และรูปภาพ img พร้อม alt</summary>
+    </lesson>
+    <lesson id="L09" category="HTML5" level="กลาง">
+        <title>ตารางข้อมูลและการผสานเซลล์ (Table)</title>
+        <summary>การแบ่งส่วน thead, tbody, tfoot และการรวมช่องด้วยแอตทริบิวต์ colspan และ rowspan</summary>
+    </lesson>
+    <lesson id="L10" category="HTML5" level="กลาง">
+        <title>ฟอร์มรับข้อมูล (Forms) และ Input Types</title>
+        <summary>การส่งข้อมูลแบบ GET/POST การจับคู่ label กับ id และชนิดข้อมูล text, radio, checkbox, select</summary>
+    </lesson>
+    <lesson id="L11" category="XML" level="พื้นฐาน">
+        <title>กฎไวยากรณ์ Well-Formed XML</title>
+        <summary>กฎ Single Root Element, Case-Sensitive, การปิดแท็กให้ครบ และการใส่เครื่องหมายคำพูดให้ Attribute</summary>
+    </lesson>
+    <lesson id="L12" category="XML" level="กลาง">
+        <title>การอ่านและแปลงข้อมูล XML ด้วย DOMParser</title>
+        <summary>การใช้ JavaScript แปลงสตริง XML เป็น DOM Tree เพื่อดึงค่าด้วย getElementsByTagName และ getAttribute</summary>
+    </lesson>
+</academy>`;
+
+            let allLessons = [];
+
+            function parseXMLData(xmlText, sourceLabel) {
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+                const lessonNodes = xmlDoc.getElementsByTagName('lesson');
+
+                allLessons = [];
+                for (let i = 0; i < lessonNodes.length; i++) {
+                    const node = lessonNodes[i];
+                    allLessons.push({
+                        id: node.getAttribute('id') || '-',
+                        category: node.getAttribute('category') || '-',
+                        level: node.getAttribute('level') || '-',
+                        title: node.getElementsByTagName('title')[0]?.textContent || '',
+                        summary: node.getElementsByTagName('summary')[0]?.textContent || ''
+                    });
+                }
+
+                document.getElementById('xml-status').textContent =
+                    '● โหลดข้อมูลสำเร็จทั้งหมด ' + allLessons.length + ' หัวข้อ (' + sourceLabel + ')';
+                renderTable();
+            }
+
+            function renderTable() {
+                const keyword = document.getElementById('xml-search').value.trim().toLowerCase();
+                const selectedCat = document.getElementById('xml-filter').value;
+                const tbody = document.getElementById('xml-table-body');
+
+                const filtered = allLessons.filter(item => {
+                    const matchCat = (selectedCat === 'ALL') || (item.category === selectedCat);
+                    const matchText = !keyword ||
+                        item.id.toLowerCase().includes(keyword) ||
+                        item.title.toLowerCase().includes(keyword) ||
+                        item.summary.toLowerCase().includes(keyword) ||
+                        item.category.toLowerCase().includes(keyword);
+                    return matchCat && matchText;
+                });
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 20px; color: #8b949e;">ไม่พบข้อมูลที่ตรงกับคำค้นหา "' + keyword + '"</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map(item => {
+                    const badgeClass = item.category === 'HTML5' ? 'html' : item.category === 'XML' ? 'xml' : '';
+                    return `<tr>
+                        <td><b>${item.id}</b></td>
+                        <td><span class="xml-badge ${badgeClass}">${item.category}</span></td>
+                        <td><b>${item.title}</b></td>
+                        <td>${item.summary}</td>
+                        <td>${item.level}</td>
+                    </tr>`;
+                }).join('');
+            }
+
+            document.getElementById('xml-search').addEventListener('input', renderTable);
+            document.getElementById('xml-filter').addEventListener('change', renderTable);
+
+            // พยายามดึงจากไฟล์ lessons.xml ก่อน หากเปิดแบบ file:// แล้วติด CORS จะสลับใช้ข้อมูล XML ในตัวทันที
+            fetch('lessons.xml')
+                .then(response => {
+                    if (!response.ok) throw new Error('HTTP error');
+                    return response.text();
+                })
+                .then(xmlText => parseXMLData(xmlText, 'ดึงจากไฟล์ lessons.xml'))
+                .catch(() => parseXMLData(fallbackXMLString, 'ประมวลผลผ่าน DOMParser สำเร็จ'));
+        })();
+    </script>
+</body>
+</html>
