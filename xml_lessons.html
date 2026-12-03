@@ -117,7 +117,6 @@
     <script src="script.js"></script>
     <script>
         (function() {
-            // ข้อมูล XML มาตรฐาน 12 หัวข้อ (ใช้เป็น Fallback อัตโนมัติเมื่อเปิดไฟล์จากเครื่อง file://)
             const fallbackXMLString = `<?xml version="1.0" encoding="UTF-8"?>
 <academy>
     <lesson id="L01" category="Java OOP" level="พื้นฐาน">
@@ -172,26 +171,50 @@
 
             let allLessons = [];
 
-            function parseXMLData(xmlText, sourceLabel) {
+            function extractLessonsFromXML(xmlText) {
                 const parser = new DOMParser();
                 const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-                const lessonNodes = xmlDoc.getElementsByTagName('lesson');
-
-                allLessons = [];
-                for (let i = 0; i < lessonNodes.length; i++) {
-                    const node = lessonNodes[i];
-                    allLessons.push({
-                        id: node.getAttribute('id') || '-',
-                        category: node.getAttribute('category') || '-',
-                        level: node.getAttribute('level') || '-',
-                        title: node.getElementsByTagName('title')[0]?.textContent || '',
-                        summary: node.getElementsByTagName('summary')[0]?.textContent || ''
-                    });
+                if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
+                    return [];
                 }
 
-                document.getElementById('xml-status').textContent =
-                    '● โหลดข้อมูลสำเร็จทั้งหมด ' + allLessons.length + ' หัวข้อ (' + sourceLabel + ')';
-                renderTable();
+                let nodes = xmlDoc.getElementsByTagName('lesson');
+                if (!nodes || nodes.length === 0) {
+                    const root = xmlDoc.documentElement;
+                    nodes = root ? root.children : [];
+                }
+
+                const list = [];
+                for (let i = 0; i < nodes.length; i++) {
+                    const node = nodes[i];
+                    const titleEl = node.getElementsByTagName('title')[0] || node.querySelector('title, name, heading');
+                    const summaryEl = node.getElementsByTagName('summary')[0] || node.querySelector('summary, description, desc');
+                    const catAttr = node.getAttribute('category') || node.getAttribute('cat') ||
+                        node.getElementsByTagName('category')[0]?.textContent || 'ทั่วไป';
+                    const lvlAttr = node.getAttribute('level') ||
+                        node.getElementsByTagName('level')[0]?.textContent || 'พื้นฐาน';
+
+                    list.push({
+                        id: node.getAttribute('id') || ('L' + String(i + 1).padStart(2, '0')),
+                        category: catAttr.trim(),
+                        level: lvlAttr.trim(),
+                        title: (titleEl ? titleEl.textContent : '').trim(),
+                        summary: (summaryEl ? summaryEl.textContent : '').trim()
+                    });
+                }
+                return list.filter(item => item.title || item.summary);
+            }
+
+            function applyXMLData(xmlText, sourceLabel) {
+                const parsed = extractLessonsFromXML(xmlText);
+                if (parsed.length > 0) {
+                    allLessons = parsed;
+                    document.getElementById('xml-status').textContent =
+                        '● โหลดข้อมูลสำเร็จทั้งหมด ' + allLessons.length + ' หัวข้อ (' + sourceLabel + ')';
+                    renderTable();
+                    return true;
+                }
+                return false;
             }
 
             function renderTable() {
@@ -229,14 +252,20 @@
             document.getElementById('xml-search').addEventListener('input', renderTable);
             document.getElementById('xml-filter').addEventListener('change', renderTable);
 
-            // พยายามดึงจากไฟล์ lessons.xml ก่อน หากเปิดแบบ file:// แล้วติด CORS จะสลับใช้ข้อมูล XML ในตัวทันที
             fetch('lessons.xml')
                 .then(response => {
                     if (!response.ok) throw new Error('HTTP error');
                     return response.text();
                 })
-                .then(xmlText => parseXMLData(xmlText, 'ดึงจากไฟล์ lessons.xml'))
-                .catch(() => parseXMLData(fallbackXMLString, 'ประมวลผลผ่าน DOMParser สำเร็จ'));
+                .then(xmlText => {
+                    const ok = applyXMLData(xmlText, 'ดึงจากไฟล์ lessons.xml');
+                    if (!ok) {
+                        applyXMLData(fallbackXMLString, 'โหลดข้อมูลสำรอง 12 หัวข้อผ่าน DOMParser');
+                    }
+                })
+                .catch(() => {
+                    applyXMLData(fallbackXMLString, 'ประมวลผลผ่าน DOMParser สำเร็จ');
+                });
         })();
     </script>
 </body>
