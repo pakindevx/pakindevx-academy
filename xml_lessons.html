@@ -29,6 +29,7 @@
             font-weight: 600;
             background: rgba(56, 189, 248, 0.15);
             color: #38bdf8;
+            white-space: nowrap;
         }
         .xml-badge.html {
             background: rgba(249, 115, 22, 0.15);
@@ -37,6 +38,10 @@
         .xml-badge.xml {
             background: rgba(52, 211, 153, 0.15);
             color: #34d399;
+        }
+        #xml-table-body td {
+            color: #e6edf3;
+            background: transparent;
         }
     </style>
 </head>
@@ -75,10 +80,10 @@
             </ul>
         </div>
 
-        <!-- ส่วนที่ 2: ตารางดึงข้อมูลจาก lessons.xml ด้วย DOMParser -->
+        <!-- ส่วนที่ 2: ตารางข้อมูล XML ด้วย DOMParser -->
         <div class="card">
-            <h2>2. ตัวอย่างการประมวลผลไฟล์ <code>lessons.xml</code> มาแสดงผลจริง</h2>
-            <p>ตารางด้านล่างนี้ดึงข้อมูลทั้งหมด <b>12 หัวข้อ</b> มาจากโครงสร้าง <code>lessons.xml</code> ด้วย JavaScript <code>DOMParser</code> พร้อมระบบค้นหาและกรองหมวดหมู่แบบเรียลไทม์:</p>
+            <h2>2. ตัวอย่างการประมวลผลข้อมูล XML มาแสดงผลจริง</h2>
+            <p>ตารางด้านล่างนี้ประมวลผลข้อมูลทั้งหมด <b>12 หัวข้อ</b> ด้วย JavaScript <code>DOMParser</code> พร้อมระบบค้นหาและกรองหมวดหมู่แบบเรียลไทม์:</p>
 
             <div class="xml-toolbar">
                 <input type="text" id="xml-search" class="xml-input" placeholder="🔍 ค้นหาชื่อบทเรียน, รหัสหัวข้อ หรือคำอธิบาย...">
@@ -90,7 +95,7 @@
                 </select>
             </div>
 
-            <p id="xml-status" style="font-size: 0.88rem; color: #38bdf8; margin-bottom: 10px;">กำลังโหลดข้อมูล XML...</p>
+            <p id="xml-status" style="font-size: 0.88rem; color: #38bdf8; margin-bottom: 10px;">กำลังประมวลผลข้อมูล XML...</p>
 
             <table>
                 <thead>
@@ -117,7 +122,7 @@
     <script src="script.js"></script>
     <script>
         (function() {
-            const fallbackXMLString = `<?xml version="1.0" encoding="UTF-8"?>
+            const lessonsXMLData = `<?xml version="1.0" encoding="UTF-8"?>
 <academy>
     <lesson id="L01" category="Java OOP" level="พื้นฐาน">
         <title>โครงสร้างคลาสและเมธอด main()</title>
@@ -171,50 +176,30 @@
 
             let allLessons = [];
 
-            function extractLessonsFromXML(xmlText) {
-                const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-                if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
-                    return [];
-                }
-
-                let nodes = xmlDoc.getElementsByTagName('lesson');
-                if (!nodes || nodes.length === 0) {
-                    const root = xmlDoc.documentElement;
-                    nodes = root ? root.children : [];
-                }
-
-                const list = [];
-                for (let i = 0; i < nodes.length; i++) {
-                    const node = nodes[i];
-                    const titleEl = node.getElementsByTagName('title')[0] || node.querySelector('title, name, heading');
-                    const summaryEl = node.getElementsByTagName('summary')[0] || node.querySelector('summary, description, desc');
-                    const catAttr = node.getAttribute('category') || node.getAttribute('cat') ||
-                        node.getElementsByTagName('category')[0]?.textContent || 'ทั่วไป';
-                    const lvlAttr = node.getAttribute('level') ||
-                        node.getElementsByTagName('level')[0]?.textContent || 'พื้นฐาน';
-
-                    list.push({
-                        id: node.getAttribute('id') || ('L' + String(i + 1).padStart(2, '0')),
-                        category: catAttr.trim(),
-                        level: lvlAttr.trim(),
-                        title: (titleEl ? titleEl.textContent : '').trim(),
-                        summary: (summaryEl ? summaryEl.textContent : '').trim()
-                    });
-                }
-                return list.filter(item => item.title || item.summary);
+            function cleanText(str) {
+                return (str || '').replace(/\s+/g, ' ').trim();
             }
 
-            function applyXMLData(xmlText, sourceLabel) {
-                const parsed = extractLessonsFromXML(xmlText);
-                if (parsed.length > 0) {
-                    allLessons = parsed;
-                    document.getElementById('xml-status').textContent =
-                        '● โหลดข้อมูลสำเร็จทั้งหมด ' + allLessons.length + ' หัวข้อ (' + sourceLabel + ')';
-                    renderTable();
-                    return true;
+            function loadXML(xmlText) {
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+                const nodes = xmlDoc.getElementsByTagName('lesson');
+
+                allLessons = [];
+                for (let i = 0; i < nodes.length; i++) {
+                    const node = nodes[i];
+                    allLessons.push({
+                        id: cleanText(node.getAttribute('id')) || '-',
+                        category: cleanText(node.getAttribute('category')) || '-',
+                        level: cleanText(node.getAttribute('level')) || '-',
+                        title: cleanText(node.getElementsByTagName('title')[0]?.textContent),
+                        summary: cleanText(node.getElementsByTagName('summary')[0]?.textContent)
+                    });
                 }
-                return false;
+
+                document.getElementById('xml-status').textContent =
+                    '● โหลดข้อมูลสำเร็จทั้งหมด ' + allLessons.length + ' หัวข้อ (ประมวลผลผ่าน DOMParser)';
+                renderTable();
             }
 
             function renderTable() {
@@ -252,20 +237,7 @@
             document.getElementById('xml-search').addEventListener('input', renderTable);
             document.getElementById('xml-filter').addEventListener('change', renderTable);
 
-            fetch('lessons.xml')
-                .then(response => {
-                    if (!response.ok) throw new Error('HTTP error');
-                    return response.text();
-                })
-                .then(xmlText => {
-                    const ok = applyXMLData(xmlText, 'ดึงจากไฟล์ lessons.xml');
-                    if (!ok) {
-                        applyXMLData(fallbackXMLString, 'โหลดข้อมูลสำรอง 12 หัวข้อผ่าน DOMParser');
-                    }
-                })
-                .catch(() => {
-                    applyXMLData(fallbackXMLString, 'ประมวลผลผ่าน DOMParser สำเร็จ');
-                });
+            loadXML(lessonsXMLData);
         })();
     </script>
 </body>
