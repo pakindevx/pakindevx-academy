@@ -201,26 +201,29 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 })();
-/* อัปเดตลิงก์เมนู "ทริค & ข้อควรระวัง" ให้ครบทุกหน้าอัตโนมัติ */
-(function ensureTricksNavLink() {
+/* จัดระเบียบชื่อเมนูและเติมลิงก์ "ทริค & ข้อควรระวัง" ให้ครบทุกหน้าอัตโนมัติ */
+(function polishNavbar() {
     const nav = document.querySelector('header nav');
     if (!nav) return;
 
-    if (nav.querySelector('a[href="java_tricks.html"]')) return;
-
-    const typesLink = nav.querySelector('a[href="java_types.html"]');
-    const tricksLink = document.createElement('a');
-    tricksLink.href = 'java_tricks.html';
-    tricksLink.textContent = 'ทริค & ข้อควรระวัง';
-
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-    if (currentPage === 'java_tricks.html') {
-        tricksLink.classList.add('active');
-    }
 
-    if (typesLink && typesLink.nextSibling) {
-        nav.insertBefore(tricksLink, typesLink.nextSibling);
-    } else {
-        nav.appendChild(tricksLink);
-    }
+    const menuItems = [
+        { href: 'index.html', label: 'หน้าแรก' },
+        { href: 'about.html', label: 'ผู้จัดทำ' },
+        { href: 'java_intro.html', label: '1. Java พื้นฐาน' },
+        { href: 'java_oop.html', label: '2. Java OOP' },
+        { href: 'java_types.html', label: '3. ตัวแปร & โครงสร้าง' },
+        { href: 'java_tricks.html', label: 'ทริค & ข้อควรระวัง' },
+        { href: 'html_basics.html', label: '4. HTML5' },
+        { href: 'html_media.html', label: '5. ตาราง & ฟอร์ม' },
+        { href: 'playground.html', label: '6. Code Studio' },
+        { href: 'xml_lessons.html', label: '7. XML' },
+        { href: 'contact.html', label: 'ติดต่อ' }
+    ];
+
+    nav.innerHTML = menuItems.map(item => {
+        const isActive = currentPage === item.href ? ' class="active"' : '';
+        return `<a href="${item.href}"${isActive}>${item.label}</a>`;
+    }).join('');
 })();
