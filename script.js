@@ -227,3 +227,52 @@ document.addEventListener('DOMContentLoaded', () => {
         return `<a href="${item.href}"${isActive}>${item.label}</a>`;
     }).join('');
 })();
+/* =========================================================
+   SMOOTH SCROLL & RAF PROGRESS CONTROLLER
+   ========================================================= */
+(function smoothScrollEngine() {
+    let ticking = false;
+
+    function updateReadProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = Math.max(
+            document.documentElement.scrollHeight,
+            document.body.scrollHeight
+        ) - window.innerHeight;
+
+        const pct = docHeight > 0
+            ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))
+            : 100;
+
+        const topBar = document.getElementById('scroll-progress');
+        if (topBar) {
+            topBar.style.width = pct.toFixed(2) + '%';
+        }
+
+        const hudPct = document.getElementById('hud-scroll-pct');
+        const hudBar = document.getElementById('hud-scroll-bar');
+        if (hudPct) hudPct.textContent = Math.round(pct) + '%';
+        if (hudBar) hudBar.style.width = pct.toFixed(1) + '%';
+
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(updateReadProgress);
+            ticking = true;
+        }
+    }, { passive: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateReadProgress();
+
+        const topBtn = document.getElementById('hud-btn-top');
+        if (topBtn) {
+            topBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+    });
+})();
