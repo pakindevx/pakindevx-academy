@@ -276,3 +276,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 })();
+/* =========================================================
+   PRO ROUND BADGE TAB FAVICON (<P> ICON)
+   ========================================================= */
+(function setProTabFavicon() {
+    if (!document.head) return;
+
+    const proSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <defs>
+            <linearGradient id="pdxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="30" fill="#0b0f19" stroke="#38bdf8" stroke-width="2.5"/>
+        <path d="M22 20 L12 32 L22 44" fill="none" stroke="url(#pdxGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M42 20 L52 32 L42 44" fill="none" stroke="url(#pdxGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27 42 V22 H35.5 C39.5 22 41.5 24.2 41.5 27.5 C41.5 30.8 39.5 33 35.5 33 H27" fill="none" stroke="#f8fafc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+
+    const href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(proSvg);
+
+    let link = document.querySelector('link[rel~="icon"]');
+    if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+    }
+    link.href = href;
+})();
